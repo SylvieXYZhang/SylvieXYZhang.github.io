@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电商Agent开放平台｜项目介绍</title>
+  <meta
+    name="description"
+    content="电商Agent开放平台项目介绍：面向电商 KA 商家的开放式 AI 客服平台，涵盖问题、方案、结果与个人贡献。"
+  />
+  <link rel="icon" type="image/png" href="assets/figures/cover.png" />
+  <link rel="apple-touch-icon" href="assets/figures/cover.png" />
+  <style>
+    :root {
+      --paper: #f8f6f1;
+      --ink: #23211f;
+      --muted: #6d675f;
+      --line: rgba(109, 103, 95, 0.18);
+      --accent: #9a7b3f;
+      --max: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "SF Pro SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 24%),
+        linear-gradient(180deg, #f9f7f3 0%, #f7f4ee 100%);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang="en"] {
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .page-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 246, 241, 0.88);
+      border-bottom: 1px solid rgba(109, 103, 95, 0.1);
+    }
+
+    .page-header-inner,
+    main {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .page-header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .back-link,
+    .lang-toggle,
+    .inline-link {
+      text-decoration-line: underline;
+      text-decoration-color: rgba(154, 123, 63, 0.45);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      background-image: linear-gradient(rgba(154, 123, 63, 0.12), rgba(154, 123, 63, 0.12));
+      background-repeat: no-repeat;
+      background-size: 100% 0.38em;
+      background-position: 0 94%;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease, background-size 0.2s ease;
+    }
+
+    .back-link:hover,
+    .lang-toggle:hover,
+    .inline-link:hover {
+      color: var(--accent);
+      text-decoration-color: rgba(154, 123, 63, 0.72);
+      background-size: 100% 0.62em;
+    }
+
+    .back-link {
+      font-size: 0.92rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .project-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    main {
+      padding: 44px 0 84px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .hero-lead {
+      max-width: 760px;
+      font-size: 1.08rem;
+      line-height: 1.86;
+      color: #2f2b28;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span:not(:last-child)::after {
+      content: "·";
+      margin-left: 14px;
+      color: rgba(109, 103, 95, 0.56);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 48px;
+      padding-top: 34px;
+    }
+
+    .content {
+      display: grid;
+      gap: 34px;
+      min-width: 0;
+    }
+
+    .section {
+      display: grid;
+      gap: 14px;
+    }
+
+    .section h2 {
+      font-size: 1.18rem;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .section p {
+      font-size: 0.98rem;
+      line-height: 1.95;
+      color: #302c28;
+    }
+
+    .section strong {
+      font-weight: 600;
+    }
+
+    figure {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      padding: 10px 0 4px;
+    }
+
+    figure img {
+      width: 100%;
+      border: 1px solid rgba(109, 103, 95, 0.1);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(53, 42, 22, 0.05);
+    }
+
+    figcaption {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .aside {
+      display: grid;
+      align-content: start;
+      gap: 18px;
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .aside-block {
+      display: grid;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .aside-block:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .aside-block h3 {
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .aside-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: #302c28;
+      font-size: 0.92rem;
+      line-height: 1.82;
+    }
+
+    .aside-copy {
+      font-size: 0.92rem;
+      line-height: 1.82;
+      color: #302c28;
+    }
+
+    @media (max-width: 860px) {
+      .page-header-inner,
+      main {
+        width: calc(100% - 28px);
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .aside {
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="header-left">
+        <a class="back-link" href="./index.html#previously" id="back-link">返回主页</a>
+        <div class="project-name" id="header-project-name">电商Agent开放平台</div>
+      </div>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow" id="hero-kicker">项目介绍</div>
+      <h1 id="hero-title">电商Agent开放平台</h1>
+      <p class="hero-lead" id="hero-lead">
+        面向电商 KA 商家的开放式 AI 客服平台。我参与项目从 0 到 1 的定义与落地，把原来写死的客服链路拆成模型接入、工具接入和工作流编排三层开放能力。
+      </p>
+      <div class="hero-meta">
+        <span id="hero-meta-1">阿里云</span>
+        <span id="hero-meta-2">AI 客服 SaaS</span>
+        <span id="hero-meta-3">开放平台</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="content">
+        <section class="section">
+          <h2 id="problem-title">问题</h2>
+          <p id="problem-copy-1">
+            我们的主产品是一套面向电商 KA 商家的 AI 客服 SaaS。商家运营在管理控制台配置规则、知识库和流程，消费者则在 C 端通过对话机器人完成咨询与导购。
+          </p>
+          <p id="problem-copy-2">
+            但标准化 SaaS 很难满足头部商家的复杂需求。原有链路偏固定，无法灵活接入商家已有模型、工具和系统，导致高价值客户难以被标准产品真正承接，同时每个客户都依赖重交付，成本高、效果也不稳定。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="solution-title">方案</h2>
+          <p id="solution-copy-1">
+            我参与了这个项目从 0 到 1 的定义与搭建。前期通过客户调研，我把商家按数字化能力分成三类：自研能力完备、系统完备但智能化较弱、以及几乎没有技术能力的商家，并据此设计了对应的 POC 流程和产品策略。
+          </p>
+          <p id="solution-copy-2">
+            在产品设计上，我负责把原来写死的客服链路拆成三层开放能力：模型接入、工具接入和工作流编排。对自研能力强的客户，我们提供接口和权限能力；对中腰部客户，我们提供模板化方案和可配置工作流；对弱技术商家，则先以标准 SaaS 建立信任，再通过“10 分钟配置 SOP”实现半定制化落地。
+          </p>
+        </section>
+
+        <figure>
+          <img src="assets/figures/page2-workflow-3.png" alt="电商Agent开放平台多种创建 Agent 的方式" />
+          <figcaption id="caption-1">多种创建 Agent 的方式，让商家能按自身能力选择更适合的搭建路径，也体现了平台开放能力的分层设计。</figcaption>
+        </figure>
+
+        <section class="section">
+          <p id="solution-copy-3">
+            我也参与重构了售前和售后 AI 问答链路，把开放能力真正落到业务场景里。围绕知识库配置、技能选择、模型接入和 Agent 创建，我们逐步把原来依赖人力交付的链路，转成更可配置、可复用的产品流程。
+          </p>
+          <p id="solution-copy-4">
+            为了让平台不只是“能配置”，还要“能持续优化”，我进一步搭建了评测与优化体系。我们围绕商品理解、售后挽单、买家满意度和消费转化等维度，建立电商质检标签体系，沉淀出覆盖售前、售中、售后场景的 Agent skill 自动化评测能力，让效果诊断和迭代优化可以被量化、被复用。
+          </p>
+        </section>
+
+        <figure>
+          <img src="assets/figures/page3-ai-kle.png" alt="电商Agent开放平台复杂工作流界面" />
+          <figcaption id="caption-2">复杂业务流程被沉淀为可视化工作流，为后续复用、调优与跨团队协作提供了统一载体。</figcaption>
+        </figure>
+
+        <section class="section">
+          <h2 id="result-title">结果</h2>
+          <p id="result-copy-1">
+            项目最终成功铺开到 10+ KA 商家，覆盖服装、消费电子和大家电等行业。核心业务指标上，售前转化率提升 30 个百分点，退换货场景的转人工率下降 50%。
+          </p>
+          <p id="result-copy-2">
+            在模型与评测侧，我推动建立了 Agent skill 自动迭代机制，问答准确率提升 16%，组合模型自动标注准确率较人工提升 25%。同时，我负责协调 5 个跨集团团队，建立了更顺畅的合作机制，确保开放平台、业务交付和技术主链路能够协同推进。
+          </p>
+        </section>
+      </div>
+
+      <aside class="aside">
+        <section class="aside-block">
+          <h3 id="contribution-title">我的贡献</h3>
+          <ul class="aside-list">
+            <li id="contribution-1">参与项目 0 到 1 定义，完成客户分层与对应 POC 设计。</li>
+            <li id="contribution-2">把固定链路拆成模型接入、工具接入与工作流编排三层开放能力。</li>
+            <li id="contribution-3">重构售前售后 AI 问答链路，直接推动核心业务指标改善。</li>
+            <li id="contribution-4">搭建评测与优化体系，实现效果量化诊断与自动化迭代。</li>
+            <li id="contribution-5">协调 5 个跨团队，推动复杂平台型项目真正落地。</li>
+          </ul>
+        </section>
+
+        <section class="aside-block">
+          <h3 id="result-summary-title">关键结果</h3>
+          <p class="aside-copy" id="result-summary-copy">
+            售前转化率 +30pp，退换货转人工率 -50%，问答准确率 +16%，组合模型自动标注准确率较人工提升 25%，并成功覆盖 10+ KA 商家。
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const langToggle = document.getElementById("lang-toggle");
+
+    const translations = {
+      zh: {
+        title: "电商Agent开放平台｜项目介绍",
+        backLink: "返回主页",
+        headerProjectName: "电商Agent开放平台",
+        heroKicker: "项目介绍",
+        heroTitle: "电商Agent开放平台",
+        heroLead: "面向电商 KA 商家的开放式 AI 客服平台。我参与项目从 0 到 1 的定义与落地，把原来写死的客服链路拆成模型接入、工具接入和工作流编排三层开放能力。",
+        heroMeta1: "阿里云",
+        heroMeta2: "AI 客服 SaaS",
+        heroMeta3: "开放平台",
+        problemTitle: "问题",
+        problemCopy1: "我们的主产品是一套面向电商 KA 商家的 AI 客服 SaaS。商家运营在管理控制台配置规则、知识库和流程，消费者则在 C 端通过对话机器人完成咨询与导购。",
+        problemCopy2: "但标准化 SaaS 很难满足头部商家的复杂需求。原有链路偏固定，无法灵活接入商家已有模型、工具和系统，导致高价值客户难以被标准产品真正承接，同时每个客户都依赖重交付，成本高、效果也不稳定。",
+        caption1: "多种创建 Agent 的方式，让商家能按自身能力选择更适合的搭建路径，也体现了平台开放能力的分层设计。",
+        solutionTitle: "方案",
+        solutionCopy1: "我参与了这个项目从 0 到 1 的定义与搭建。前期通过客户调研，我把商家按数字化能力分成三类：自研能力完备、系统完备但智能化较弱、以及几乎没有技术能力的商家，并据此设计了对应的 POC 流程和产品策略。",
+        solutionCopy2: "在产品设计上，我负责把原来写死的客服链路拆成三层开放能力：模型接入、工具接入和工作流编排。对自研能力强的客户，我们提供接口和权限能力；对中腰部客户，我们提供模板化方案和可配置工作流；对弱技术商家，则先以标准 SaaS 建立信任，再通过“10 分钟配置 SOP”实现半定制化落地。",
+        solutionCopy3: "我也参与重构了售前和售后 AI 问答链路，把开放能力真正落到业务场景里。围绕知识库配置、技能选择、模型接入和 Agent 创建，我们逐步把原来依赖人力交付的链路，转成更可配置、可复用的产品流程。",
+        solutionCopy4: "为了让平台不只是“能配置”，还要“能持续优化”，我进一步搭建了评测与优化体系。我们围绕商品理解、售后挽单、买家满意度和消费转化等维度，建立电商质检标签体系，沉淀出覆盖售前、售中、售后场景的 Agent skill 自动化评测能力，让效果诊断和迭代优化可以被量化、被复用。",
+        caption2: "复杂业务流程被沉淀为可视化工作流，为后续复用、调优与跨团队协作提供了统一载体。",
+        resultTitle: "结果",
+        resultCopy1: "项目最终成功铺开到 10+ KA 商家，覆盖服装、消费电子和大家电等行业。核心业务指标上，售前转化率提升 30 个百分点，退换货场景的转人工率下降 50%。",
+        resultCopy2: "在模型与评测侧，我推动建立了 Agent skill 自动迭代机制，问答准确率提升 16%，组合模型自动标注准确率较人工提升 25%。同时，我负责协调 5 个跨集团团队，建立了更顺畅的合作机制，确保开放平台、业务交付和技术主链路能够协同推进。",
+        contributionTitle: "我的贡献",
+        contribution1: "参与项目 0 到 1 定义，完成客户分层与对应 POC 设计。",
+        contribution2: "把固定链路拆成模型接入、工具接入与工作流编排三层开放能力。",
+        contribution3: "重构售前售后 AI 问答链路，直接推动核心业务指标改善。",
+        contribution4: "搭建评测与优化体系，实现效果量化诊断与自动化迭代。",
+        contribution5: "协调 5 个跨团队，推动复杂平台型项目真正落地。",
+        resultSummaryTitle: "关键结果",
+        resultSummaryCopy: "售前转化率 +30pp，退换货转人工率 -50%，问答准确率 +16%，组合模型自动标注准确率较人工提升 25%，并成功覆盖 10+ KA 商家。"
+      },
+      en: {
+        title: "E-commerce Agent Open Platform | Project Detail",
+        backLink: "Back to Home",
+        headerProjectName: "E-commerce Agent Open Platform",
+        heroKicker: "Project Detail",
+        heroTitle: "E-commerce Agent Open Platform",
+        heroLead: "An open AI customer-service platform for enterprise e-commerce merchants. I helped define and launch the project from zero to one, splitting a previously fixed service chain into three layers of openness: model access, tool access, and workflow orchestration.",
+        heroMeta1: "Alibaba Cloud",
+        heroMeta2: "AI Customer Service SaaS",
+        heroMeta3: "Open Platform",
+        problemTitle: "Problem",
+        problemCopy1: "Our core product was an AI customer-service SaaS for key e-commerce merchants. Merchants configured rules, knowledge bases, and flows in the management console, while end consumers interacted with a chatbot for consultation and guided shopping.",
+        problemCopy2: "But a standard SaaS product could not fully support the complexity of top-tier merchant needs. The original service chain was too rigid to flexibly integrate merchants' own models, tools, and systems, which made high-value customers difficult to serve with the standard product and kept delivery expensive and inconsistent.",
+        caption1: "Multiple ways to create an agent gave merchants paths that matched their technical maturity and made the platform's layered openness more tangible.",
+        solutionTitle: "Solution",
+        solutionCopy1: "I worked on this project from its zero-to-one stage. Through early customer research, I segmented merchants into three groups: those with strong in-house technical capabilities, those with solid systems but weak AI capability, and those with very limited technical infrastructure. Based on that segmentation, I designed the corresponding POC paths and product strategy.",
+        solutionCopy2: "At the product level, I helped break a previously fixed customer-service chain into three open layers: model access, tool access, and workflow orchestration. For merchants with strong in-house capabilities, we provided interfaces and permission controls; for mid-market merchants, we offered templates and configurable workflows; and for less technical merchants, we first built trust through the standard SaaS product and then enabled semi-custom deployment through a ten-minute setup SOP.",
+        solutionCopy3: "I also helped rebuild the pre-sales and after-sales AI Q&A flow so that the open capabilities were grounded in real business scenarios. Across knowledge-base setup, skill selection, model access, and agent creation, we turned delivery-heavy work into a product flow that was more configurable and reusable.",
+        solutionCopy4: "To make the platform not only configurable but also continuously optimizable, I built an evaluation and optimization system. We created an e-commerce quality-label framework across product understanding, return-and-exchange recovery, buyer satisfaction, and conversion, and turned it into automated evaluation capabilities for agent skills across pre-sales, in-sales, and after-sales scenarios.",
+        caption2: "Complex business logic was captured as visual workflows, creating a shared object for reuse, tuning, and cross-team collaboration.",
+        resultTitle: "Result",
+        resultCopy1: "The project was successfully rolled out to more than 10 key accounts across apparel, consumer electronics, and home appliances. In business terms, pre-sales conversion increased by 30 percentage points, while manual handoff in return-and-exchange scenarios dropped by 50%.",
+        resultCopy2: "On the model and evaluation side, I helped establish automated iteration for agent skills, improving answer accuracy by 16% and raising the accuracy of combined-model auto-labeling by 25% over manual labeling. I also coordinated five cross-group teams to build a smoother collaboration mechanism and keep the platform, delivery work, and core technical chain moving together.",
+        contributionTitle: "My Contribution",
+        contribution1: "Defined the project from zero to one, including customer segmentation and the corresponding POC paths.",
+        contribution2: "Split a rigid service chain into three open layers: model access, tool access, and workflow orchestration.",
+        contribution3: "Rebuilt the pre-sales and after-sales AI Q&A flow and directly improved core business metrics.",
+        contribution4: "Built an evaluation and optimization system that made diagnosis and iteration measurable and repeatable.",
+        contribution5: "Coordinated five cross-group teams to move a complex platform project into real delivery.",
+        resultSummaryTitle: "Key Results",
+        resultSummaryCopy: "Pre-sales conversion +30pp, manual handoff in returns -50%, answer accuracy +16%, combined-model auto-labeling accuracy +25% over manual labeling, and adoption across 10+ key accounts."
+      }
+    };
+
+    const textTargets = {
+      backLink: ["back-link", "text"],
+      headerProjectName: ["header-project-name", "text"],
+      heroKicker: ["hero-kicker", "text"],
+      heroTitle: ["hero-title", "text"],
+      heroLead: ["hero-lead", "text"],
+      heroMeta1: ["hero-meta-1", "text"],
+      heroMeta2: ["hero-meta-2", "text"],
+      heroMeta3: ["hero-meta-3", "text"],
+      problemTitle: ["problem-title", "text"],
+      problemCopy1: ["problem-copy-1", "text"],
+      problemCopy2: ["problem-copy-2", "text"],
+      caption1: ["caption-1", "text"],
+      solutionTitle: ["solution-title", "text"],
+      solutionCopy1: ["solution-copy-1", "text"],
+      solutionCopy2: ["solution-copy-2", "text"],
+      caption2: ["caption-2", "text"],
+      solutionCopy3: ["solution-copy-3", "text"],
+      solutionCopy4: ["solution-copy-4", "text"],
+      resultTitle: ["result-title", "text"],
+      resultCopy1: ["result-copy-1", "text"],
+      resultCopy2: ["result-copy-2", "text"],
+      contributionTitle: ["contribution-title", "text"],
+      contribution1: ["contribution-1", "text"],
+      contribution2: ["contribution-2", "text"],
+      contribution3: ["contribution-3", "text"],
+      contribution4: ["contribution-4", "text"],
+      contribution5: ["contribution-5", "text"],
+      resultSummaryTitle: ["result-summary-title", "text"],
+      resultSummaryCopy: ["result-summary-copy", "text"]
+    };
+
+    let currentLang = "zh";
+
+    function applyTranslations(lang) {
+      const dict = translations[lang];
+      if (!dict) return;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.body.dataset.lang = lang;
+      document.title = dict.title;
+      langToggle.textContent = lang === "zh" ? "EN" : "中文";
+
+      Object.entries(textTargets).forEach(([key, [id, mode]]) => {
+        const node = document.getElementById(id);
+        if (!node || dict[key] == null) return;
+        if (mode === "html") {
+          node.innerHTML = dict[key];
+        } else {
+          node.textContent = dict[key];
+        }
+      });
+    }
+
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      applyTranslations(currentLang);
+    });
+
+    applyTranslations(currentLang);
+  </script>
+</body>
+</html>

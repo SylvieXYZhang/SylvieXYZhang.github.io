@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI绘图小程序｜项目介绍</title>
+  <meta
+    name="description"
+    content="AI绘图小程序项目介绍：围绕多模态创作中的可控生成、模板化参数设计与质量评测，提升生成效率与用户满意度。"
+  />
+  <link rel="icon" type="image/png" href="assets/figures/cover.png" />
+  <link rel="apple-touch-icon" href="assets/figures/cover.png" />
+  <style>
+    :root {
+      --paper: #f8f6f1;
+      --ink: #23211f;
+      --muted: #6d675f;
+      --line: rgba(109, 103, 95, 0.18);
+      --accent: #9a7b3f;
+      --max: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "SF Pro SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 24%),
+        linear-gradient(180deg, #f9f7f3 0%, #f7f4ee 100%);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang="en"] {
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .page-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 246, 241, 0.88);
+      border-bottom: 1px solid rgba(109, 103, 95, 0.1);
+    }
+
+    .page-header-inner,
+    main {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .page-header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .back-link,
+    .lang-toggle,
+    .inline-link {
+      text-decoration-line: underline;
+      text-decoration-color: rgba(154, 123, 63, 0.45);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      background-image: linear-gradient(rgba(154, 123, 63, 0.12), rgba(154, 123, 63, 0.12));
+      background-repeat: no-repeat;
+      background-size: 100% 0.38em;
+      background-position: 0 94%;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease, background-size 0.2s ease;
+    }
+
+    .back-link:hover,
+    .lang-toggle:hover,
+    .inline-link:hover {
+      color: var(--accent);
+      text-decoration-color: rgba(154, 123, 63, 0.72);
+      background-size: 100% 0.62em;
+    }
+
+    .back-link {
+      font-size: 0.92rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .project-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    main {
+      padding: 44px 0 84px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .hero-lead {
+      max-width: 760px;
+      font-size: 1.08rem;
+      line-height: 1.86;
+      color: #2f2b28;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span:not(:last-child)::after {
+      content: "·";
+      margin-left: 14px;
+      color: rgba(109, 103, 95, 0.56);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 48px;
+      padding-top: 34px;
+    }
+
+    .content {
+      display: grid;
+      gap: 34px;
+      min-width: 0;
+    }
+
+    .section {
+      display: grid;
+      gap: 14px;
+    }
+
+    .section h2 {
+      font-size: 1.18rem;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .section p {
+      font-size: 0.98rem;
+      line-height: 1.95;
+      color: #302c28;
+    }
+
+    figure {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      padding: 10px 0 4px;
+    }
+
+    figure img {
+      width: 100%;
+      border: 1px solid rgba(109, 103, 95, 0.1);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(53, 42, 22, 0.05);
+    }
+
+    figcaption {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .aside {
+      display: grid;
+      align-content: start;
+      gap: 18px;
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .aside-block {
+      display: grid;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .aside-block:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .aside-block h3 {
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .aside-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: #302c28;
+      font-size: 0.92rem;
+      line-height: 1.82;
+    }
+
+    .aside-copy {
+      font-size: 0.92rem;
+      line-height: 1.82;
+      color: #302c28;
+    }
+
+    @media (max-width: 860px) {
+      .page-header-inner,
+      main {
+        width: calc(100% - 28px);
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .aside {
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="header-left">
+        <a class="back-link" href="./index.html#previously" id="back-link">返回主页</a>
+        <div class="project-name" id="header-project-name">AI绘图小程序</div>
+      </div>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow" id="hero-kicker">项目介绍</div>
+      <h1 id="hero-title">AI绘图小程序</h1>
+      <p class="hero-lead" id="hero-lead">
+        面向多模态创作场景的 AI 绘图小程序。我围绕生成可控性、模板化参数设计与质量评测，帮助用户更快得到方向正确、细节更稳定的结果。
+      </p>
+      <div class="hero-meta">
+        <span id="hero-meta-1">可灵</span>
+        <span id="hero-meta-2">多模态创作</span>
+        <span id="hero-meta-3">可控生成</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="content">
+        <section class="section">
+          <h2 id="problem-title">问题</h2>
+          <p id="problem-copy-1">
+            在早期的 AI 绘图体验中，用户最直接的挫败感不是“没有功能”，而是“生成结果不可控”。即使愿意反复尝试，用户也很难稳定得到构图、风格和主体方向都符合预期的结果。
+          </p>
+          <p id="problem-copy-2">
+            我结合用户行为与构图偏好做需求定义后，判断核心痛点可以收束成两个词：生成不可控、试错成本高。真正需要解决的，不只是模型效果本身，而是如何把底层 Diffusion 能力转成用户能理解、能调节、也更容易得到方向正确结果的创作入口。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="solution-title">方案</h2>
+          <p id="solution-copy-1">
+            在方案设计上，我把模型能力抽象成更可理解的模板化参数空间，让用户不必直接面对过于复杂的底层控制项，也能在更短路径里完成构图选择和风格尝试。这样一来，用户的第一步不再是“从零试错”，而是从一个方向更清晰的创作起点开始。
+          </p>
+          <p id="solution-copy-2">
+            具体体验上，我们提供了“模板生成 + 自定义指令”的双轨模式：一方面上线单人、双人写真等模板，帮助用户快速进入高频创作场景；另一方面保留可控指令入口，让更有表达需求的用户继续细化结果。我的重点工作，是把这两类入口组织成一条更顺滑的创作链路，既提升生成控制力，也提升整体创作效率。
+          </p>
+        </section>
+
+        <figure>
+          <img src="assets/figures/page4-kling-miniapp.png" alt="AI绘图小程序的模板生成与自定义指令界面" />
+          <figcaption id="caption-1">模板生成与自定义指令把底层模型能力转成更可理解的创作入口，帮助用户在结构、构图与风格上更快得到方向正确的结果。</figcaption>
+        </figure>
+
+        <section class="section">
+          <p id="solution-copy-3">
+            为了避免体验优化只停留在主观感受层面，我同时推动建立了一套更稳定的质量验证框架，把相似度、美观度、风格还原和画质作为四个核心维度，用来指导模型迭代与效果回归。这样产品和算法团队在讨论优化时，就能围绕更统一的标准推进，而不是只看单次展示效果。
+          </p>
+          <p id="solution-copy-4">
+            这套方法的价值在于，它不仅帮助我们判断“结果好不好”，也帮助我们更系统地识别哪一类问题来自模板设计，哪一类问题来自模型细节，从而持续提升一致性和成片质量。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="result-title">结果</h2>
+          <p id="result-copy-1">
+            这项工作最终让生成体验从“高随机性试错”变得更可预期。用户能够更快得到方向正确的初始结果，也更愿意继续细化和完成创作，模板与指令结合的方式有效提升了控制感和效率。
+          </p>
+          <p id="result-copy-2">
+            在质量侧，四维评测体系为模型迭代提供了更清晰的回归标准，持续改善了风格一致性与细节质量。最终，用户满意度提升了 20 个百分点，也验证了“把底层能力转译为更好理解的产品表达”这条路径是成立的。
+          </p>
+        </section>
+      </div>
+
+      <aside class="aside">
+        <section class="aside-block">
+          <h3 id="contribution-title">我的贡献</h3>
+          <ul class="aside-list">
+            <li id="contribution-1">结合用户行为与构图偏好，重新定义核心问题为“生成不可控、试错成本高”。</li>
+            <li id="contribution-2">把 Diffusion 能力抽象成更可理解的模板化参数空间，降低创作门槛。</li>
+            <li id="contribution-3">设计“模板生成 + 自定义指令”的双轨体验，兼顾效率与表达自由度。</li>
+            <li id="contribution-4">推动建立相似度、美观度、风格还原、画质四维评测框架，支撑模型迭代与效果回归。</li>
+          </ul>
+        </section>
+
+        <section class="aside-block">
+          <h3 id="result-summary-title">关键结果</h3>
+          <p class="aside-copy" id="result-summary-copy">
+            用户满意度 +20pp，生成控制力与创作效率同步提升，并为后续模型优化建立了更稳定的验证标准。
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const langToggle = document.getElementById("lang-toggle");
+
+    const translations = {
+      zh: {
+        title: "AI绘图小程序｜项目介绍",
+        backLink: "返回主页",
+        headerProjectName: "AI绘图小程序",
+        heroKicker: "项目介绍",
+        heroTitle: "AI绘图小程序",
+        heroLead: "面向多模态创作场景的 AI 绘图小程序。我围绕生成可控性、模板化参数设计与质量评测，帮助用户更快得到方向正确、细节更稳定的结果。",
+        heroMeta1: "可灵",
+        heroMeta2: "多模态创作",
+        heroMeta3: "可控生成",
+        problemTitle: "问题",
+        problemCopy1: "在早期的 AI 绘图体验中，用户最直接的挫败感不是“没有功能”，而是“生成结果不可控”。即使愿意反复尝试，用户也很难稳定得到构图、风格和主体方向都符合预期的结果。",
+        problemCopy2: "我结合用户行为与构图偏好做需求定义后，判断核心痛点可以收束成两个词：生成不可控、试错成本高。真正需要解决的，不只是模型效果本身，而是如何把底层 Diffusion 能力转成用户能理解、能调节、也更容易得到方向正确结果的创作入口。",
+        solutionTitle: "方案",
+        solutionCopy1: "在方案设计上，我把模型能力抽象成更可理解的模板化参数空间，让用户不必直接面对过于复杂的底层控制项，也能在更短路径里完成构图选择和风格尝试。这样一来，用户的第一步不再是“从零试错”，而是从一个方向更清晰的创作起点开始。",
+        solutionCopy2: "具体体验上，我们提供了“模板生成 + 自定义指令”的双轨模式：一方面上线单人、双人写真等模板，帮助用户快速进入高频创作场景；另一方面保留可控指令入口，让更有表达需求的用户继续细化结果。我的重点工作，是把这两类入口组织成一条更顺滑的创作链路，既提升生成控制力，也提升整体创作效率。",
+        caption1: "模板生成与自定义指令把底层模型能力转成更可理解的创作入口，帮助用户在结构、构图与风格上更快得到方向正确的结果。",
+        solutionCopy3: "为了避免体验优化只停留在主观感受层面，我同时推动建立了一套更稳定的质量验证框架，把相似度、美观度、风格还原和画质作为四个核心维度，用来指导模型迭代与效果回归。这样产品和算法团队在讨论优化时，就能围绕更统一的标准推进，而不是只看单次展示效果。",
+        solutionCopy4: "这套方法的价值在于，它不仅帮助我们判断“结果好不好”，也帮助我们更系统地识别哪一类问题来自模板设计，哪一类问题来自模型细节，从而持续提升一致性和成片质量。",
+        resultTitle: "结果",
+        resultCopy1: "这项工作最终让生成体验从“高随机性试错”变得更可预期。用户能够更快得到方向正确的初始结果，也更愿意继续细化和完成创作，模板与指令结合的方式有效提升了控制感和效率。",
+        resultCopy2: "在质量侧，四维评测体系为模型迭代提供了更清晰的回归标准，持续改善了风格一致性与细节质量。最终，用户满意度提升了 20 个百分点，也验证了“把底层能力转译为更好理解的产品表达”这条路径是成立的。",
+        contributionTitle: "我的贡献",
+        contribution1: "结合用户行为与构图偏好，重新定义核心问题为“生成不可控、试错成本高”。",
+        contribution2: "把 Diffusion 能力抽象成更可理解的模板化参数空间，降低创作门槛。",
+        contribution3: "设计“模板生成 + 自定义指令”的双轨体验，兼顾效率与表达自由度。",
+        contribution4: "推动建立相似度、美观度、风格还原、画质四维评测框架，支撑模型迭代与效果回归。",
+        resultSummaryTitle: "关键结果",
+        resultSummaryCopy: "用户满意度 +20pp，生成控制力与创作效率同步提升，并为后续模型优化建立了更稳定的验证标准。"
+      },
+      en: {
+        title: "AI Drawing Mini App | Project Detail",
+        backLink: "Back to Home",
+        headerProjectName: "AI Drawing Mini App",
+        heroKicker: "Project Detail",
+        heroTitle: "AI Drawing Mini App",
+        heroLead: "An AI drawing mini app for multimodal creation. I focused on controllability, template-based parameter design, and quality evaluation to help users reach directionally correct results with more stable detail and less wasted iteration.",
+        heroMeta1: "Kling",
+        heroMeta2: "Multimodal Creation",
+        heroMeta3: "Controllable Generation",
+        problemTitle: "Problem",
+        problemCopy1: "In the early drawing experience, the biggest frustration was not a lack of features, but a lack of control. Even when users were willing to try repeatedly, it was difficult for them to consistently get results with the composition, style, and subject direction they actually wanted.",
+        problemCopy2: "After looking at user behavior and composition preferences, I framed the core problem in two parts: generation felt unpredictable, and iteration felt expensive. The real product challenge was not only model quality itself, but how to translate underlying diffusion capability into a creation flow that users could understand, steer, and use to get directionally correct results faster.",
+        solutionTitle: "Solution",
+        solutionCopy1: "I translated model capability into a more understandable template-based parameter space, so users did not have to work directly with overly technical controls. This shortened the path from intent to output and turned the first step of creation from open-ended trial and error into a more guided starting point.",
+        solutionCopy2: "On the experience side, we introduced a dual-path flow of template generation plus custom instructions. We launched templates for common portrait scenarios such as solo and duo shoots, while preserving a controllable instruction layer for users who wanted more expressive precision. My role was to shape these two entry points into a smoother creative flow that improved both control and efficiency.",
+        caption1: "Template generation and custom instructions turned underlying model capability into a more legible creative interface, helping users reach the right structure, composition, and style faster.",
+        solutionCopy3: "To avoid optimizing only for subjective impressions, I also helped establish a more reliable validation framework. We defined four evaluation dimensions: similarity, visual appeal, style fidelity, and image quality, and used them as a shared basis for model iteration and regression checks.",
+        solutionCopy4: "This mattered because it helped us do more than decide whether an output looked good. It gave the team a clearer way to separate issues caused by template design from issues caused by model behavior, which in turn improved consistency and fine-detail quality over time.",
+        resultTitle: "Result",
+        resultCopy1: "The work made the creation experience feel more predictable instead of highly random. Users were able to get to a directionally correct first result faster and were more willing to continue refining it, while the combination of templates and instructions improved both confidence and speed.",
+        resultCopy2: "On the quality side, the four-part evaluation framework created a more dependable standard for model iteration, improving style consistency and detail quality over time. User satisfaction ultimately increased by 20 percentage points, validating the idea that translating lower-level capability into a more understandable product surface could materially improve the experience.",
+        contributionTitle: "My Contribution",
+        contribution1: "Reframed the problem around controllability and iteration cost through user behavior and composition analysis.",
+        contribution2: "Abstracted diffusion capability into a more legible template-based parameter space that lowered the creative barrier.",
+        contribution3: "Designed a dual-path experience of template generation plus custom instructions to balance efficiency with creative freedom.",
+        contribution4: "Built a four-dimensional evaluation framework across similarity, aesthetics, style fidelity, and image quality to support iteration and regression.",
+        resultSummaryTitle: "Key Results",
+        resultSummaryCopy: "User satisfaction +20pp, stronger controllability and creative efficiency, and a more stable validation standard for future model optimization."
+      }
+    };
+
+    const textTargets = {
+      backLink: ["back-link", "text"],
+      headerProjectName: ["header-project-name", "text"],
+      heroKicker: ["hero-kicker", "text"],
+      heroTitle: ["hero-title", "text"],
+      heroLead: ["hero-lead", "text"],
+      heroMeta1: ["hero-meta-1", "text"],
+      heroMeta2: ["hero-meta-2", "text"],
+      heroMeta3: ["hero-meta-3", "text"],
+      problemTitle: ["problem-title", "text"],
+      problemCopy1: ["problem-copy-1", "text"],
+      problemCopy2: ["problem-copy-2", "text"],
+      solutionTitle: ["solution-title", "text"],
+      solutionCopy1: ["solution-copy-1", "text"],
+      solutionCopy2: ["solution-copy-2", "text"],
+      caption1: ["caption-1", "text"],
+      solutionCopy3: ["solution-copy-3", "text"],
+      solutionCopy4: ["solution-copy-4", "text"],
+      resultTitle: ["result-title", "text"],
+      resultCopy1: ["result-copy-1", "text"],
+      resultCopy2: ["result-copy-2", "text"],
+      contributionTitle: ["contribution-title", "text"],
+      contribution1: ["contribution-1", "text"],
+      contribution2: ["contribution-2", "text"],
+      contribution3: ["contribution-3", "text"],
+      contribution4: ["contribution-4", "text"],
+      resultSummaryTitle: ["result-summary-title", "text"],
+      resultSummaryCopy: ["result-summary-copy", "text"]
+    };
+
+    let currentLang = "zh";
+
+    function applyTranslations(lang) {
+      const dict = translations[lang];
+      if (!dict) return;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.body.dataset.lang = lang;
+      document.title = dict.title;
+      langToggle.textContent = lang === "zh" ? "EN" : "中文";
+
+      Object.entries(textTargets).forEach(([key, [id, mode]]) => {
+        const node = document.getElementById(id);
+        if (!node || dict[key] == null) return;
+        if (mode === "html") {
+          node.innerHTML = dict[key];
+        } else {
+          node.textContent = dict[key];
+        }
+      });
+    }
+
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      applyTranslations(currentLang);
+    });
+
+    applyTranslations(currentLang);
+  </script>
+</body>
+</html>

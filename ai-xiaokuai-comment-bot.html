@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 小快｜项目介绍</title>
+  <meta
+    name="description"
+    content="AI小快项目介绍：围绕评论区大模型机器人的意图分层、对话机制设计与效果评测，提升互动质量与讨论深度。"
+  />
+  <link rel="icon" type="image/png" href="assets/figures/cover.png" />
+  <link rel="apple-touch-icon" href="assets/figures/cover.png" />
+  <style>
+    :root {
+      --paper: #f8f6f1;
+      --ink: #23211f;
+      --muted: #6d675f;
+      --line: rgba(109, 103, 95, 0.18);
+      --accent: #9a7b3f;
+      --max: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "SF Pro SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 24%),
+        linear-gradient(180deg, #f9f7f3 0%, #f7f4ee 100%);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang="en"] {
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .page-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 246, 241, 0.88);
+      border-bottom: 1px solid rgba(109, 103, 95, 0.1);
+    }
+
+    .page-header-inner,
+    main {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .page-header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .back-link,
+    .lang-toggle,
+    .inline-link {
+      text-decoration-line: underline;
+      text-decoration-color: rgba(154, 123, 63, 0.45);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      background-image: linear-gradient(rgba(154, 123, 63, 0.12), rgba(154, 123, 63, 0.12));
+      background-repeat: no-repeat;
+      background-size: 100% 0.38em;
+      background-position: 0 94%;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease, background-size 0.2s ease;
+    }
+
+    .back-link:hover,
+    .lang-toggle:hover,
+    .inline-link:hover {
+      color: var(--accent);
+      text-decoration-color: rgba(154, 123, 63, 0.72);
+      background-size: 100% 0.62em;
+    }
+
+    .back-link {
+      font-size: 0.92rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .project-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    main {
+      padding: 44px 0 84px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .hero-lead {
+      max-width: 760px;
+      font-size: 1.08rem;
+      line-height: 1.86;
+      color: #2f2b28;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span:not(:last-child)::after {
+      content: "·";
+      margin-left: 14px;
+      color: rgba(109, 103, 95, 0.56);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 48px;
+      padding-top: 34px;
+    }
+
+    .content {
+      display: grid;
+      gap: 34px;
+      min-width: 0;
+    }
+
+    .section {
+      display: grid;
+      gap: 14px;
+    }
+
+    .section h2 {
+      font-size: 1.18rem;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .section p {
+      font-size: 0.98rem;
+      line-height: 1.95;
+      color: #302c28;
+    }
+
+    figure {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      padding: 10px 0 4px;
+    }
+
+    .narrow-figure {
+      width: min(220px, 36%);
+    }
+
+    figure img {
+      width: 100%;
+      border: 1px solid rgba(109, 103, 95, 0.1);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(53, 42, 22, 0.05);
+    }
+
+    figcaption {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .aside {
+      display: grid;
+      align-content: start;
+      gap: 18px;
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .aside-block {
+      display: grid;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .aside-block:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .aside-block h3 {
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .aside-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: #302c28;
+      font-size: 0.92rem;
+      line-height: 1.82;
+    }
+
+    .aside-copy {
+      font-size: 0.92rem;
+      line-height: 1.82;
+      color: #302c28;
+    }
+
+    @media (max-width: 860px) {
+      .page-header-inner,
+      main {
+        width: calc(100% - 28px);
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .aside {
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="header-left">
+        <a class="back-link" href="./index.html#previously" id="back-link">返回主页</a>
+        <div class="project-name" id="header-project-name">AI 小快</div>
+      </div>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow" id="hero-kicker">项目介绍</div>
+      <h1 id="hero-title">AI 小快</h1>
+      <p class="hero-lead" id="hero-lead">
+        面向评论区互动场景的大模型机器人。我参与评论意图分层、多轮对话机制与效果评测设计，帮助产品在更开放的对话空间里提升互动质量与讨论深度。
+      </p>
+      <div class="hero-meta">
+        <span id="hero-meta-1">快手</span>
+        <span id="hero-meta-2">评论区大模型机器人</span>
+        <span id="hero-meta-3">对话设计</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="content">
+        <section class="section">
+          <h2 id="problem-title">问题</h2>
+          <p id="problem-copy-1">
+            评论区场景天然更开放，也更难控制。用户表达往往短、跳跃、带情绪，简单的一轮问答很难支撑持续互动，机器人既容易答偏，也容易在关键节点中断对话。
+          </p>
+          <p id="problem-copy-2">
+            对这个项目来说，挑战不只是“让机器人能回复”，而是让它在高噪声评论环境里，既能识别用户真正的互动意图，又能把对话继续推进下去，形成更自然、更有讨论感的交流体验。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="solution-title">方案</h2>
+          <p id="solution-copy-1">
+            我参与搭建了一套更适合评论区的意图分层体系，把开放评论先收束成更可处理的结构化信号，再据此支持后续回应策略。为了避免把复杂逻辑直接暴露成僵硬规则，我们把体系设计得既有层次，又能和算法侧的策略能力更自然地衔接。
+          </p>
+          <p id="solution-copy-2">
+            在对话设计上，我参与定义了多轮互动机制，让机器人不只停留在单次回应，而是能在合适的时候做澄清、给出回应，并进一步延展对话。这个过程里，我也和算法团队一起对齐了策略边界、续聊节奏以及更适合评论区的回复方式。
+          </p>
+        </section>
+
+        <section class="section">
+          <p id="solution-copy-3">
+            为了让产品迭代不只依赖主观判断，我也参与制定了评测口径与验证流程。我们把多轮问答表现拆成更清晰的观察维度，用统一标准去判断机器人在连续互动中的理解、承接和延展能力，而不是只看单轮命中。
+          </p>
+          <p id="solution-copy-4">
+            这套评测方式的价值在于，它帮助团队更快定位问题属于意图识别、回复策略还是多轮承接，从而让后续优化不只是“调一个回答”，而是能针对整条互动链路做改进。
+          </p>
+        </section>
+
+        <figure class="narrow-figure">
+          <img src="assets/figures/page4-ai-xiaokuai.png" alt="AI 小快在评论区中的实际互动界面" />
+          <figcaption id="caption-1">评论区里的真实互动界面展示了机器人如何在开放场景中承接问题、给出回应，并把对话继续推进下去。</figcaption>
+        </figure>
+
+        <section class="section">
+          <h2 id="result-title">结果</h2>
+          <p id="result-copy-1">
+            上线后，机器人的多轮互动表现稳定在较高水平，说明意图分层与对话机制的设计方向是有效的。更重要的是，用户不再只停留在一次性回应，而是更愿意继续接话，讨论也因此更自然地延展开来。
+          </p>
+          <p id="result-copy-2">
+            从业务结果看，评论区的互动深度相比上线前实现了翻倍以上的增长。对我来说，这个项目最有代表性的地方，是把“大模型能不能聊”进一步推进成“如何在真实互动环境里聊得更持续、更有质量”。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="coverage-title">媒体报道</h2>
+          <p id="coverage-copy">
+            相关产品上线后的外部报道可见：
+            <a class="inline-link" href="https://zhidx.com/news/40075.html" target="_blank" rel="noreferrer" id="coverage-link">查看媒体报道</a>
+          </p>
+        </section>
+      </div>
+
+      <aside class="aside">
+        <section class="aside-block">
+          <h3 id="contribution-title">我的贡献</h3>
+          <ul class="aside-list">
+            <li id="contribution-1">参与搭建评论意图分层体系，帮助开放评论场景形成更可处理的结构化信号。</li>
+            <li id="contribution-2">参与设计多轮对话机制，让机器人具备更稳定的澄清、回应与续聊能力。</li>
+            <li id="contribution-3">与算法侧对齐策略与边界，推动对话设计和模型能力更顺畅地协同。</li>
+            <li id="contribution-4">参与制定评测口径与验证流程，让多轮问答能力能被更稳定地观察与迭代。</li>
+          </ul>
+        </section>
+
+        <section class="aside-block">
+          <h3 id="result-summary-title">关键结果</h3>
+          <p class="aside-copy" id="result-summary-copy">
+            多轮问答准确率保持在较高水平，评论区互动深度翻倍以上，验证了链路设计与评测方法的有效性。
+          </p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const langToggle = document.getElementById("lang-toggle");
+
+    const translations = {
+      zh: {
+        title: "AI 小快｜项目介绍",
+        backLink: "返回主页",
+        headerProjectName: "AI 小快",
+        heroKicker: "项目介绍",
+        heroTitle: "AI 小快",
+        heroLead: "面向评论区互动场景的大模型机器人。我参与评论意图分层、多轮对话机制与效果评测设计，帮助产品在更开放的对话空间里提升互动质量与讨论深度。",
+        heroMeta1: "快手",
+        heroMeta2: "评论区大模型机器人",
+        heroMeta3: "对话设计",
+        problemTitle: "问题",
+        problemCopy1: "评论区场景天然更开放，也更难控制。用户表达往往短、跳跃、带情绪，简单的一轮问答很难支撑持续互动，机器人既容易答偏，也容易在关键节点中断对话。",
+        problemCopy2: "对这个项目来说，挑战不只是“让机器人能回复”，而是让它在高噪声评论环境里，既能识别用户真正的互动意图，又能把对话继续推进下去，形成更自然、更有讨论感的交流体验。",
+        solutionTitle: "方案",
+        solutionCopy1: "我参与搭建了一套更适合评论区的意图分层体系，把开放评论先收束成更可处理的结构化信号，再据此支持后续回应策略。为了避免把复杂逻辑直接暴露成僵硬规则，我们把体系设计得既有层次，又能和算法侧的策略能力更自然地衔接。",
+        solutionCopy2: "在对话设计上，我参与定义了多轮互动机制，让机器人不只停留在单次回应，而是能在合适的时候做澄清、给出回应，并进一步延展对话。这个过程里，我也和算法团队一起对齐了策略边界、续聊节奏以及更适合评论区的回复方式。",
+        solutionCopy3: "为了让产品迭代不只依赖主观判断，我也参与制定了评测口径与验证流程。我们把多轮问答表现拆成更清晰的观察维度，用统一标准去判断机器人在连续互动中的理解、承接和延展能力，而不是只看单轮命中。",
+        solutionCopy4: "这套评测方式的价值在于，它帮助团队更快定位问题属于意图识别、回复策略还是多轮承接，从而让后续优化不只是“调一个回答”，而是能针对整条互动链路做改进。",
+        caption1: "评论区里的真实互动界面展示了机器人如何在开放场景中承接问题、给出回应，并把对话继续推进下去。",
+        resultTitle: "结果",
+        resultCopy1: "上线后，机器人的多轮互动表现稳定在较高水平，说明意图分层与对话机制的设计方向是有效的。更重要的是，用户不再只停留在一次性回应，而是更愿意继续接话，讨论也因此更自然地延展开来。",
+        resultCopy2: "从业务结果看，评论区的互动深度相比上线前实现了翻倍以上的增长。对我来说，这个项目最有代表性的地方，是把“大模型能不能聊”进一步推进成“如何在真实互动环境里聊得更持续、更有质量”。",
+        coverageTitle: "媒体报道",
+        coverageCopy: "相关产品上线后的外部报道可见：<a class=\"inline-link\" href=\"https://zhidx.com/news/40075.html\" target=\"_blank\" rel=\"noreferrer\">查看媒体报道</a>",
+        contributionTitle: "我的贡献",
+        contribution1: "参与搭建评论意图分层体系，帮助开放评论场景形成更可处理的结构化信号。",
+        contribution2: "参与设计多轮对话机制，让机器人具备更稳定的澄清、回应与续聊能力。",
+        contribution3: "与算法侧对齐策略与边界，推动对话设计和模型能力更顺畅地协同。",
+        contribution4: "参与制定评测口径与验证流程，让多轮问答能力能被更稳定地观察与迭代。",
+        resultSummaryTitle: "关键结果",
+        resultSummaryCopy: "多轮问答准确率保持在较高水平，评论区互动深度翻倍以上，验证了链路设计与评测方法的有效性。"
+      },
+      en: {
+        title: "AI Xiaokuai | Project Detail",
+        backLink: "Back to Home",
+        headerProjectName: "AI Xiaokuai",
+        heroKicker: "Project Detail",
+        heroTitle: "AI Xiaokuai",
+        heroLead: "A large-language-model bot for comment-space interaction. I contributed to layered intent design, multi-turn conversation flow, and evaluation design to improve interaction quality and discussion depth in a much more open conversational environment.",
+        heroMeta1: "Kuaishou",
+        heroMeta2: "LLM Comment Bot",
+        heroMeta3: "Conversation Design",
+        problemTitle: "Problem",
+        problemCopy1: "Comment spaces are inherently open and difficult to control. User input is often short, abrupt, and emotionally charged, which makes one-turn answering insufficient for sustained interaction. The bot could easily miss intent or fail to carry the conversation forward at key moments.",
+        problemCopy2: "The challenge was not simply to make the bot respond, but to make it recognize real interaction intent in a noisy comment environment and keep the exchange moving in a way that felt natural and discussion-oriented.",
+        solutionTitle: "Solution",
+        solutionCopy1: "I helped build a layered intent framework tailored to the comment space, turning open-ended comments into more structured signals that could support downstream response strategy. Rather than exposing this logic as rigid rules, we designed the system to preserve flexibility while aligning more naturally with model strategy.",
+        solutionCopy2: "On the conversation side, I contributed to a multi-turn interaction flow that moved beyond one-off replies. The bot could clarify when needed, respond more appropriately, and continue the exchange when the context supported it. I also worked with the algorithm team to align on strategic boundaries, follow-up rhythm, and reply styles that better fit the comment environment.",
+        solutionCopy3: "To make iteration more reliable than pure subjective judgment, I also contributed to the evaluation definition and validation process. We broke multi-turn performance into clearer observation dimensions so the team could assess understanding, continuity, and conversational extension in a more consistent way.",
+        solutionCopy4: "This mattered because it let us diagnose whether a problem came from intent recognition, response strategy, or multi-turn handoff, which made optimization more structural than simply rewriting individual answers.",
+        caption1: "The live comment-space interface shows how the bot could take in an open-ended question, respond meaningfully, and keep the exchange moving forward.",
+        resultTitle: "Result",
+        resultCopy1: "After launch, the bot's multi-turn performance remained at a consistently strong level, validating the overall direction of the intent layering and conversation-flow design. More importantly, users were more willing to keep replying, which made discussions unfold more naturally.",
+        resultCopy2: "From a business perspective, interaction depth in the comment space increased by well over two times compared with the earlier baseline. For me, the most representative part of this work was moving the problem from “can the model chat” to “how can it sustain higher-quality interaction in a real social environment.”",
+        coverageTitle: "Media Coverage",
+        coverageCopy: "External coverage of the launch is available here: <a class=\"inline-link\" href=\"https://zhidx.com/news/40075.html\" target=\"_blank\" rel=\"noreferrer\">Read the article</a>",
+        contributionTitle: "My Contribution",
+        contribution1: "Helped build a layered intent framework that made open comment traffic more structurally actionable.",
+        contribution2: "Contributed to a multi-turn conversation flow with more stable clarification, response, and continuation behavior.",
+        contribution3: "Aligned strategy and boundaries with the algorithm team so conversation design and model capability could work together more smoothly.",
+        contribution4: "Contributed to evaluation definitions and validation flows that made multi-turn quality easier to observe and iterate.",
+        resultSummaryTitle: "Key Results",
+        resultSummaryCopy: "Multi-turn answer quality stayed at a strong level, and interaction depth in the comment space increased by more than two times."
+      }
+    };
+
+    const textTargets = {
+      backLink: ["back-link", "text"],
+      headerProjectName: ["header-project-name", "text"],
+      heroKicker: ["hero-kicker", "text"],
+      heroTitle: ["hero-title", "text"],
+      heroLead: ["hero-lead", "text"],
+      heroMeta1: ["hero-meta-1", "text"],
+      heroMeta2: ["hero-meta-2", "text"],
+      heroMeta3: ["hero-meta-3", "text"],
+      problemTitle: ["problem-title", "text"],
+      problemCopy1: ["problem-copy-1", "text"],
+      problemCopy2: ["problem-copy-2", "text"],
+      solutionTitle: ["solution-title", "text"],
+      solutionCopy1: ["solution-copy-1", "text"],
+      solutionCopy2: ["solution-copy-2", "text"],
+      solutionCopy3: ["solution-copy-3", "text"],
+      solutionCopy4: ["solution-copy-4", "text"],
+      caption1: ["caption-1", "text"],
+      resultTitle: ["result-title", "text"],
+      resultCopy1: ["result-copy-1", "text"],
+      resultCopy2: ["result-copy-2", "text"],
+      coverageTitle: ["coverage-title", "text"],
+      coverageCopy: ["coverage-copy", "html"],
+      contributionTitle: ["contribution-title", "text"],
+      contribution1: ["contribution-1", "text"],
+      contribution2: ["contribution-2", "text"],
+      contribution3: ["contribution-3", "text"],
+      contribution4: ["contribution-4", "text"],
+      resultSummaryTitle: ["result-summary-title", "text"],
+      resultSummaryCopy: ["result-summary-copy", "text"]
+    };
+
+    let currentLang = "zh";
+
+    function applyTranslations(lang) {
+      const dict = translations[lang];
+      if (!dict) return;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.body.dataset.lang = lang;
+      document.title = dict.title;
+      langToggle.textContent = lang === "zh" ? "EN" : "中文";
+
+      Object.entries(textTargets).forEach(([key, [id, mode]]) => {
+        const node = document.getElementById(id);
+        if (!node || dict[key] == null) return;
+        if (mode === "html") {
+          node.innerHTML = dict[key];
+        } else {
+          node.textContent = dict[key];
+        }
+      });
+    }
+
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      applyTranslations(currentLang);
+    });
+
+    applyTranslations(currentLang);
+  </script>
+</body>
+</html>

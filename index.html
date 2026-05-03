@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>章筱吟｜AI 产品经理</title>
+  <meta
+    name="description"
+    content="章筱吟的个人网站，展示当前工作、过往经历、独立项目、教育奖项、写作方向与联系方式。"
+  />
+  <link rel="icon" type="image/png" href="assets/figures/cover.png" />
+  <link rel="apple-touch-icon" href="assets/figures/cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    :root {
+      --paper: #f8f6f1;
+      --paper-2: #f1ede5;
+      --panel: rgba(255, 255, 255, 0.68);
+      --ink: #23211f;
+      --muted: #6d675f;
+      --line: rgba(109, 103, 95, 0.18);
+      --line-strong: rgba(109, 103, 95, 0.28);
+      --accent: #9a7b3f;
+      --accent-soft: rgba(154, 123, 63, 0.1);
+      --max: 1040px;
+      --header-h: 68px;
+      --shadow: 0 12px 32px rgba(53, 42, 22, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "SF Pro SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 24%),
+        linear-gradient(180deg, #f9f7f3 0%, #f7f4ee 100%);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang="en"] {
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    body[data-lang="zh"],
+    body[data-lang="zh"] .brand-name,
+    body[data-lang="zh"] .intro-title h1,
+    body[data-lang="zh"] .section-label h2,
+    body[data-lang="zh"] .project-link,
+    body[data-lang="zh"] .side-card h3,
+    body[data-lang="zh"] .background-card h3,
+    body[data-lang="zh"] .blog-note h3 {
+      font-family: "PingFang SC", "SF Pro SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    body[data-lang="en"] .brand-name,
+    body[data-lang="en"] .intro-title h1,
+    body[data-lang="en"] .section-label h2,
+    body[data-lang="en"] .project-link,
+    body[data-lang="en"] .side-card h3,
+    body[data-lang="en"] .background-card h3,
+    body[data-lang="en"] .blog-note h3 {
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    p, h1, h2, h3 {
+      margin: 0;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 246, 241, 0.86);
+      border-bottom: 1px solid rgba(109, 103, 95, 0.1);
+    }
+
+    .site-header-inner,
+    main {
+      width: min(var(--max), calc(100% - 56px));
+      margin: 0 auto;
+    }
+
+    .site-header-inner {
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      font-weight: 600;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .site-nav a,
+    .text-link,
+    .project-link,
+    .contact-link {
+      text-decoration-line: underline;
+      text-decoration-color: rgba(154, 123, 63, 0.45);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      background-image: linear-gradient(rgba(154, 123, 63, 0.12), rgba(154, 123, 63, 0.12));
+      background-repeat: no-repeat;
+      background-size: 100% 0.38em;
+      background-position: 0 94%;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease, background-size 0.2s ease;
+    }
+
+    .site-nav a:hover,
+    .lang-toggle:hover,
+    .text-link:hover,
+    .project-link:hover,
+    .contact-link:hover {
+      color: var(--accent);
+      text-decoration-color: rgba(154, 123, 63, 0.72);
+      background-size: 100% 0.62em;
+    }
+
+    .lang-toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    main {
+      padding: 48px 0 88px;
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+      gap: 48px;
+      min-height: calc(100vh - var(--header-h) - 124px);
+      align-items: center;
+      padding: 56px 0 68px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .intro-copy {
+      display: grid;
+      gap: 22px;
+      align-content: center;
+      padding-top: 18px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .intro-title {
+      display: grid;
+      gap: 16px;
+    }
+
+    .intro-title h1 {
+      font-family: inherit;
+      font-size: clamp(2.95rem, 7vw, 5.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    body[data-lang="zh"] .intro-title h1 {
+      white-space: nowrap;
+      font-size: clamp(1.92rem, 4.5vw, 3.72rem);
+      letter-spacing: -0.04em;
+    }
+
+    .intro-title p {
+      max-width: 640px;
+      font-size: clamp(1.12rem, 2vw, 1.34rem);
+      line-height: 1.9;
+      color: #2f2b28;
+    }
+
+    .intro-note {
+      max-width: 650px;
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .icon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      color: var(--muted);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .icon-link:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .icon-link svg {
+      width: 32px;
+      height: 32px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .intro-aside {
+      display: grid;
+      gap: 22px;
+      align-content: start;
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .fact-card {
+      padding: 0 0 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .portrait {
+      padding: 0 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .portrait img {
+      display: block;
+      width: min(100%, 320px);
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 2px;
+      filter: saturate(0.96) contrast(1.02);
+    }
+
+    .fact-card h2 {
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .fact-list li,
+    .tag {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .fact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .fact-list strong {
+      color: var(--ink);
+      font-weight: 600;
+      margin-right: 8px;
+    }
+
+    .section-row {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 40px;
+      padding: 34px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-label {
+      display: grid;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .section-label h2 {
+      font-size: 1.34rem;
+      line-height: 1.15;
+      font-weight: 600;
+    }
+
+    .section-label p {
+      display: none;
+    }
+
+    .section-content {
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .section-intro {
+      max-width: 680px;
+      font-size: 0.96rem;
+      line-height: 1.84;
+      color: var(--muted);
+    }
+
+    .project-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-item {
+      display: grid;
+      gap: 8px;
+      padding: 0 0 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .project-topline {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .project-link {
+      font-size: 1.08rem;
+      line-height: 1.35;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .project-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .project-summary {
+      font-size: 0.94rem;
+      line-height: 1.82;
+      color: #302c28;
+    }
+
+    .side-card,
+    .blog-note {
+      display: grid;
+      gap: 12px;
+      max-width: 720px;
+      padding: 0;
+    }
+
+    .side-card h3,
+    .background-card h3,
+    .blog-note h3 {
+      font-size: 1.05rem;
+      line-height: 1.32;
+      font-weight: 600;
+    }
+
+    .side-card p,
+    .background-card p,
+    .blog-note p {
+      font-size: 0.94rem;
+      line-height: 1.82;
+      color: var(--muted);
+    }
+
+    .background-block {
+      display: grid;
+      gap: 8px;
+    }
+
+    .background-line {
+      font-size: 0.94rem;
+      line-height: 1.82;
+      color: var(--muted);
+    }
+
+    .background-line strong {
+      color: var(--ink);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .tag {
+      display: inline;
+      padding: 0;
+      color: var(--muted);
+    }
+
+    .tag:not(:last-child)::after {
+      content: "·";
+      margin: 0 10px;
+      color: rgba(109, 103, 95, 0.54);
+    }
+
+    .background-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .background-card {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      padding: 0;
+    }
+
+    .background-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .background-meta strong {
+      color: var(--ink);
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.78;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+    }
+
+    .site-footer-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 28px 0 42px;
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+
+    .site-footer .icon-links {
+      gap: 14px;
+    }
+
+    .site-footer .icon-link {
+      width: 34px;
+      height: 34px;
+    }
+
+    .site-footer .icon-link svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .footer-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .project-list > :last-child,
+    .intro-aside > :last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    @media (max-width: 920px) {
+      .site-header-inner,
+      main,
+      .site-footer-inner {
+        width: calc(100% - 32px);
+      }
+
+      .site-header-inner {
+        align-items: flex-start;
+        padding: 14px 0;
+        flex-direction: column;
+      }
+
+      .nav-wrap,
+      .site-nav {
+        width: 100%;
+      }
+
+      .site-nav {
+        overflow-x: auto;
+        padding-bottom: 4px;
+        white-space: nowrap;
+      }
+
+      .intro,
+      .section-row {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .background-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      main {
+        padding-top: 26px;
+      }
+
+      .intro {
+        min-height: auto;
+        padding-top: 8px;
+      }
+
+      .intro-title h1 {
+        font-size: 2.6rem;
+      }
+
+      body[data-lang="zh"] .intro-title h1 {
+        font-size: 2.02rem;
+      }
+
+      .intro-aside {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="brand">
+        <span class="brand-name" id="brand-name">章筱吟</span>
+      </div>
+
+      <div class="nav-wrap">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#intro" id="nav-intro">介绍</a>
+          <a href="#currently" id="nav-currently">当前工作</a>
+          <a href="#previously" id="nav-previously">过往经历</a>
+          <a href="#side-project" id="nav-side-project">独立项目</a>
+          <a href="#background" id="nav-background">教育/奖项</a>
+          <a href="#blogs" id="nav-blogs">博客</a>
+    </nav>
+        <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" id="intro">
+      <div class="intro-copy">
+        <div class="intro-title">
+          <h1 id="intro-name">你好，我是章筱吟 👋</h1>
+          <p id="intro-subtitle">我是一名AI产品经理，热衷于用AI为真实用户解决实际问题。</p>
+        </div>
+        <p class="intro-note" id="intro-note">
+          工作之外，你通常会在徒步、普拉提和桌游中找到我。我也喜欢旅行，已经去过 10 多个国家。
+        </p>
+        <div class="icon-links" aria-label="Contact links">
+          <a class="icon-link" href="mailto:zhangxiaoyin_pku@163.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16v12H4z"></path>
+              <path d="m4 8 8 6 8-6"></path>
+            </svg>
+          </a>
+          <a class="icon-link" href="https://www.linkedin.com/in/sylvie-xiaoyinzhang/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 8v9"></path>
+              <path d="M7 4.5v.1"></path>
+              <path d="M11 17v-5a3 3 0 0 1 6 0v5"></path>
+              <path d="M11 10v7"></path>
+            </svg>
+          </a>
+          <a class="icon-link" href="https://github.com/SylvieXYZhang" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 19c-4.3 1.4-4.3-2.4-6-3"></path>
+              <path d="M15 22v-3.9a3.4 3.4 0 0 0-.9-2.6c3 0 6-1.5 6-6.6A5.1 5.1 0 0 0 18.7 5a4.7 4.7 0 0 0-.1-3.5S17.5 1.1 15 2.8a13.4 13.4 0 0 0-6 0C6.5 1.1 5.4 1.5 5.4 1.5A4.7 4.7 0 0 0 5.3 5 5.1 5.1 0 0 0 4 8.9c0 5.1 3 6.6 6 6.6a3.4 3.4 0 0 0-.9 2.6V22"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="intro-aside">
+        <div class="portrait">
+          <img src="assets/figures/intro-profile.jpg" alt="章筱吟照片" />
+        </div>
+
+        <section class="fact-card">
+          <h2 id="snapshot-title">概览</h2>
+          <ul class="fact-list">
+            <li><strong id="snapshot-edu-label">教育</strong><span id="snapshot-edu">北京大学，中国人民大学</span></li>
+            <li><strong id="snapshot-exp-label">经历</strong><span id="snapshot-exp">阿里云，可灵，快手，右脑科技</span></li>
+            <li><strong id="snapshot-focus-label">方向</strong><span id="snapshot-focus">智能体产品化、工作流设计、多模态体验、评测系统</span></li>
+          </ul>
+        </section>
+      </aside>
+    </section>
+
+    <section class="section-row" id="currently">
+      <div class="section-label">
+        <h2 id="currently-title">当前工作</h2>
+      </div>
+      <div class="section-content">
+        <p class="section-intro" id="currently-intro">
+          我当前在微软 <a class="text-link" href="https://microsoft.ai/" target="_blank" rel="noreferrer">MAI</a> 担任AI产品经理。
+        </p>
+      </div>
+    </section>
+
+    <section class="section-row" id="previously">
+      <div class="section-label">
+        <h2 id="previously-title">过往经历</h2>
+      </div>
+      <div class="section-content">
+        <div class="project-list">
+          <article class="project-item">
+            <div class="project-topline">
+              <a class="project-link" href="./dianxiaomi-enterprise.html" id="current-project-1-name">电商Agent开放平台</a>
+              <span class="project-meta" id="current-project-1-meta">阿里云 / 智能体平台</span>
+            </div>
+            <p class="project-summary" id="current-project-1-summary">
+              为高差异化商家需求抽象可插拔的 Agent 工具、工作流与模型，把定制化交付转化为可复用的平台能力。
+            </p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-topline">
+              <a class="project-link" href="https://github.com/kwai/KwaiYii" target="_blank" rel="noreferrer" id="previous-project-1-name">可灵 AI</a>
+              <span class="project-meta" id="previous-project-1-meta">Kling / Multimodal Creation</span>
+            </div>
+            <p class="project-summary" id="previous-project-1-summary">
+              通过预览与编辑体验优化，降低生成式创作的学习与试错成本，让用户更快从想法走向结果。
+            </p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-topline">
+              <a class="project-link" href="./ai-xiaokuai-comment-bot.html" id="previous-project-2-name">AI 小快</a>
+              <span class="project-meta" id="previous-project-2-meta">Kuaishou / LLM Comment Bot</span>
+            </div>
+            <p class="project-summary" id="previous-project-2-summary">
+              通过评论意图分层与多轮对话机制设计，提升互动质量与讨论深度。
+            </p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-topline">
+              <a class="project-link" href="./kling-drawing-miniapp.html" id="previous-project-3-name">AI绘图小程序</a>
+              <span class="project-meta" id="previous-project-3-meta">可灵 / 多模态创作</span>
+            </div>
+            <p class="project-summary" id="previous-project-3-summary">
+              通过基础模型的参数迭代，增强图片可控生成。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-row" id="side-project">
+      <div class="section-label">
+        <h2 id="side-project-title">独立项目</h2>
+      </div>
+      <div class="section-content">
+        <div class="project-list">
+          <article class="project-item">
+            <div class="project-topline">
+              <span class="project-link" id="side-project-1-name">echowork</span>
+            </div>
+            <p class="project-summary" id="side-project-1-summary">
+              一键语音输入，随时随地让agent帮你完成工作任务、记录所思所想，并获取灵感洞察。
+            </p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-topline">
+              <span class="project-link" id="side-project-2-name">travelplanner</span>
+            </div>
+            <p class="project-summary" id="side-project-2-summary">
+              为你量身定制旅行计划的AI助手。
+            </p>
+          </article>
+
+          <article class="project-item">
+            <div class="project-topline">
+              <span class="project-link" id="side-project-3-name">AIELTS</span>
+            </div>
+            <p class="project-summary" id="side-project-3-summary">
+              你的专属雅思AI陪练，24小时提分神器。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-row" id="background">
+      <div class="section-label">
+        <h2 id="background-title">教育/奖项</h2>
+      </div>
+      <div class="section-content">
+        <div class="background-grid">
+          <article class="background-card">
+            <h3 id="background-school-1-name">北京大学</h3>
+            <div class="background-meta">
+              <span id="background-school-1-major">经济学硕士</span>
+              <span>·</span>
+              <span id="background-school-1-gpa">GPA Top 15%</span>
+            </div>
+            <div class="background-block">
+              <p class="background-line">
+                <strong id="background-school-1-course-label">课程：</strong><span id="background-school-1-copy">因果推断，Large Language Model Agent (UC Berkeley, Fall 2024 &amp; Spring 2025)，Machine Learning (Stanford)。</span>
+              </p>
+            </div>
+          </article>
+
+          <article class="background-card">
+            <h3 id="background-school-2-name">中国人民大学</h3>
+            <div class="background-meta">
+              <span id="background-school-2-major">哲学学士</span>
+              <span>·</span>
+              <span id="background-school-2-gpa">GPA Top 1</span>
+            </div>
+            <div class="background-block">
+              <p class="background-line">
+                <strong id="background-school-2-course-label">课程：</strong><span id="background-school-2-copy">Python编程与数据分析，社会调查方法，微积分，概率与统计，线性代数。</span>
+              </p>
+              <p class="background-line">
+                <strong id="background-school-2-award-label">奖项：</strong><span id="background-school-2-awards">获国家奖学金（2021）、优秀团学骨干（2021）、优秀毕业生（2023）。</span>
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-row" id="blogs">
+      <div class="section-label">
+        <h2 id="blogs-title">博客</h2>
+      </div>
+      <div class="section-content">
+        <!-- BLOG EDIT START: update this section's displayed content through the blogsTitle/blogsCardTitle/blogsCardCopy/blogsBullet1-3 keys in the zh/en translations object below. -->
+        <article class="blog-note">
+          <h3 id="blogs-card-title">我想持续写的主题</h3>
+          <p id="blogs-card-copy">
+            我正在整理一套更持续的写作方向，主题会集中在 AI 产品实验、平台化思维、多模态创作体验，以及如何把评测与业务目标连接起来。
+          </p>
+        </article>
+        <!-- BLOG EDIT END -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="site-footer-inner">
+      <div class="icon-links" aria-label="Contact links">
+        <a class="icon-link" href="mailto:zhangxiaoyin_pku@163.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 6h16v12H4z"></path>
+            <path d="m4 8 8 6 8-6"></path>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://www.linkedin.com/in/sylvie-xiaoyinzhang/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 8v9"></path>
+            <path d="M7 4.5v.1"></path>
+            <path d="M11 17v-5a3 3 0 0 1 6 0v5"></path>
+            <path d="M11 10v7"></path>
+          </svg>
+        </a>
+        <a class="icon-link" href="https://github.com/SylvieXYZhang" target="_blank" rel="noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 19c-4.3 1.4-4.3-2.4-6-3"></path>
+            <path d="M15 22v-3.9a3.4 3.4 0 0 0-.9-2.6c3 0 6-1.5 6-6.6A5.1 5.1 0 0 0 18.7 5a4.7 4.7 0 0 0-.1-3.5S17.5 1.1 15 2.8a13.4 13.4 0 0 0-6 0C6.5 1.1 5.4 1.5 5.4 1.5A4.7 4.7 0 0 0 5.3 5 5.1 5.1 0 0 0 4 8.9c0 5.1 3 6.6 6 6.6a3.4 3.4 0 0 0-.9 2.6V22"></path>
+          </svg>
+        </a>
+      </div>
+      <p class="footer-note" id="footer-note">© Xiaoyin 2026. 保留所有权利。</p>
+    </div>
+  </footer>
+
+  <script>
+    const langToggle = document.getElementById("lang-toggle");
+
+    const translations = {
+      zh: {
+        title: "章筱吟｜AI 产品经理",
+        brandName: "章筱吟",
+        navIntro: "介绍",
+        navCurrently: "当前工作",
+        navPreviously: "过往经历",
+        navSideProject: "独立项目",
+        navBackground: "教育/奖项",
+        navBlogs: "博客",
+        navContact: "联系我",
+        introName: "你好，我是章筱吟 👋",
+        introSubtitle: "我是一名AI产品经理，热衷于用AI为真实用户解决实际问题。",
+        introNote: "工作之外，你通常会在徒步、普拉提和桌游中找到我。我也喜欢旅行，已经去过 10 多个国家。",
+        snapshotTitle: "概览",
+        snapshotEduLabel: "教育",
+        snapshotEdu: "北京大学，中国人民大学",
+        snapshotExpLabel: "经历",
+        snapshotExp: "阿里云，可灵，快手，右脑科技",
+        snapshotFocusLabel: "方向",
+        snapshotFocus: "智能体产品化、工作流设计、多模态体验、评测系统",
+        currentlyTitle: "当前工作",
+        currentlyIntro: "我当前在微软 <a class=\"text-link\" href=\"https://microsoft.ai/\" target=\"_blank\" rel=\"noreferrer\">MAI</a> 担任AI产品经理。",
+        currentProject1Name: "电商Agent开放平台",
+        currentProject1Meta: "阿里云 / 智能体平台",
+        currentProject1Summary: "为高差异化商家需求抽象可插拔的 Agent 工具、工作流与模型，把定制化交付转化为可复用的平台能力。",
+        previouslyTitle: "过往经历",
+        previousProject1Name: "可灵 AI",
+        previousProject1Meta: "可灵 / 多模态创作",
+        previousProject1Summary: "通过预览与编辑体验优化，降低生成式创作的学习与试错成本，让用户更快从想法走向结果。",
+        previousProject2Name: "AI 小快",
+        previousProject2Meta: "快手 / 评论区大模型机器人",
+        previousProject2Summary: "通过评论意图分层与多轮对话机制设计，提升互动质量与讨论深度。",
+        previousProject3Name: "AI绘图小程序",
+        previousProject3Meta: "可灵 / 多模态创作",
+        previousProject3Summary: "通过基础模型的参数迭代，增强图片可控生成。",
+        sideProjectTitle: "独立项目",
+        sideProject1Name: "echowork",
+        sideProject1Summary: "一键语音输入，随时随地让agent帮你完成工作任务、记录所思所想，并获取灵感洞察。",
+        sideProject2Name: "travelplanner",
+        sideProject2Summary: "为你量身定制旅行计划的AI助手。",
+        sideProject3Name: "AIELTS",
+        sideProject3Summary: "你的专属雅思AI陪练，24小时提分神器。",
+        backgroundTitle: "教育/奖项",
+        backgroundSchool1Name: "北京大学",
+        backgroundSchool1Degree: "",
+        backgroundSchool1Major: "经济学硕士",
+        backgroundSchool1Gpa: "GPA Top 15%",
+        backgroundSchool1CourseLabel: "课程：",
+        backgroundSchool1Copy: "因果推断，Large Language Model Agent (UC Berkeley, Fall 2024 & Spring 2025)，Machine Learning (Stanford)。",
+        backgroundSchool2Name: "中国人民大学",
+        backgroundSchool2Degree: "",
+        backgroundSchool2Major: "哲学学士",
+        backgroundSchool2Gpa: "GPA Top 1",
+        backgroundSchool2CourseLabel: "课程：",
+        backgroundSchool2Copy: "Python编程与数据分析，社会调查方法，微积分，概率与统计，线性代数。",
+        backgroundSchool2AwardLabel: "奖项：",
+        backgroundSchool2Awards: "获国家奖学金（2021）、优秀团学骨干（2021）、优秀毕业生（2023）。",
+        // BLOG EDIT START (zh): update the blog title, heading, body copy, and bullets here.
+        blogsTitle: "博客",
+        blogsCardTitle: "我想持续写的主题",
+        blogsCardCopy: "我正在整理一套更持续的写作方向，主题会集中在 AI 产品实验、平台化思维、多模态创作体验，以及如何把评测与业务目标连接起来。",
+        // BLOG EDIT END (zh)
+        footerNote: "© Xiaoyin 2026. 保留所有权利。"
+      },
+      en: {
+        title: "Xiaoyin Zhang | AI Product Manager",
+        brandName: "Xiaoyin Zhang",
+        navIntro: "Intro",
+        navCurrently: "Currently",
+        navPreviously: "Previously",
+        navSideProject: "Side Project",
+        navBackground: "Background",
+        navBlogs: "Blogs",
+        navContact: "Contact",
+        introName: "Hi, I'm Xiaoyin (Sylvie).",
+        introSubtitle: "I'm an AI Product Manager who is passionate about using AI to solve real problems for real people.",
+        introNote: "When I'm not working, you can find me hiking, doing Pilates, and playing board games. I also enjoy traveling and have been to 10+ countries.",
+        snapshotTitle: "Snapshot",
+        snapshotEduLabel: "Education",
+        snapshotEdu: "Peking University, Renmin University of China",
+        snapshotExpLabel: "Experience",
+        snapshotExp: "Alibaba Cloud, Kling, Kuaishou, RightBrain AI",
+        snapshotFocusLabel: "Focus",
+        snapshotFocus: "Agent productization, workflow design, multimodal UX, evaluation systems",
+        currentlyTitle: "Currently",
+        currentlyIntro: "I am currently an AI Product Manager at Microsoft <a class=\"text-link\" href=\"https://microsoft.ai/\" target=\"_blank\" rel=\"noreferrer\">MAI</a>.",
+        currentProject1Name: "E-commerce Agent Open Platform",
+        currentProject1Meta: "Alibaba Cloud / Agent PaaS",
+        currentProject1Summary: "Building reusable agent tools, workflows, and models for highly differentiated merchant needs, turning one-off delivery into platformized capability.",
+        previouslyTitle: "Previously",
+        previousProject1Name: "Kling AI",
+        previousProject1Meta: "Kling / Multimodal Creation",
+        previousProject1Summary: "Improved preview and editing experiences to reduce trial-and-error costs and help creators move from idea to output more efficiently.",
+        previousProject2Name: "AI Xiaokuai",
+        previousProject2Meta: "Kuaishou / LLM Comment Bot",
+        previousProject2Summary: "Improved interaction quality and discussion depth through layered intent design and multi-turn conversation flow.",
+        previousProject3Name: "AI Drawing Mini App",
+        previousProject3Meta: "Kling / Multimodal Creation",
+        previousProject3Summary: "Improved controllable image generation through iterative tuning of foundational model parameters.",
+        sideProjectTitle: "Side Project",
+        sideProject1Name: "echowork",
+        sideProject1Summary: "One-tap voice input that lets an agent help you complete work tasks, capture thoughts, and surface useful ideas wherever you are.",
+        sideProject2Name: "travelplanner",
+        sideProject2Summary: "An AI assistant that creates travel plans tailored to you.",
+        sideProject3Name: "AIELTS",
+        sideProject3Summary: "Your personal AI IELTS coach, available around the clock to help you improve faster.",
+        backgroundTitle: "Background",
+        backgroundSchool1Name: "Peking University",
+        backgroundSchool1Degree: "",
+        backgroundSchool1Major: "M.A. in Economics",
+        backgroundSchool1Gpa: "GPA Top 15%",
+        backgroundSchool1CourseLabel: "Coursework:",
+        backgroundSchool1Copy: "Causal Inference, Large Language Model Agent (UC Berkeley, Fall 2024 & Spring 2025), and Machine Learning (Stanford).",
+        backgroundSchool2Name: "Renmin University of China",
+        backgroundSchool2Degree: "",
+        backgroundSchool2Major: "B.A. in Philosophy",
+        backgroundSchool2Gpa: "GPA Top 1",
+        backgroundSchool2CourseLabel: "Coursework:",
+        backgroundSchool2Copy: "Python Programming and Data Analysis, Social Research Methods, Calculus, Probability and Statistics, and Linear Algebra.",
+        backgroundSchool2AwardLabel: "Awards:",
+        backgroundSchool2Awards: "National Scholarship (2021), Outstanding Student Leader (2021), and Outstanding Graduate (2023).",
+        // BLOG EDIT START (en): keep the English blog section in sync here.
+        blogsTitle: "Blogs",
+        blogsCardTitle: "What I want to write more about",
+        blogsCardCopy: "I am building a steadier writing practice around AI product experiments, platform thinking, multimodal creative experiences, and the connection between evaluation systems and business goals.",
+        // BLOG EDIT END (en)
+        footerNote: "© Xiaoyin 2026. All Rights Reserved."
+      }
+    };
+
+    const textTargets = {
+      brandName: ["brand-name", "text"],
+      navIntro: ["nav-intro", "text"],
+      navCurrently: ["nav-currently", "text"],
+      navPreviously: ["nav-previously", "text"],
+      navSideProject: ["nav-side-project", "text"],
+      navBackground: ["nav-background", "text"],
+      navBlogs: ["nav-blogs", "text"],
+      navContact: ["nav-contact", "text"],
+      introName: ["intro-name", "text"],
+      introSubtitle: ["intro-subtitle", "text"],
+      introNote: ["intro-note", "text"],
+      snapshotTitle: ["snapshot-title", "text"],
+      snapshotEduLabel: ["snapshot-edu-label", "text"],
+      snapshotEdu: ["snapshot-edu", "text"],
+      snapshotExpLabel: ["snapshot-exp-label", "text"],
+      snapshotExp: ["snapshot-exp", "text"],
+      snapshotFocusLabel: ["snapshot-focus-label", "text"],
+      snapshotFocus: ["snapshot-focus", "text"],
+      currentlyTitle: ["currently-title", "text"],
+      currentlyIntro: ["currently-intro", "html"],
+      currentProject1Name: ["current-project-1-name", "text"],
+      currentProject1Meta: ["current-project-1-meta", "text"],
+      currentProject1Summary: ["current-project-1-summary", "text"],
+      previouslyTitle: ["previously-title", "text"],
+      previousProject1Name: ["previous-project-1-name", "text"],
+      previousProject1Meta: ["previous-project-1-meta", "text"],
+      previousProject1Summary: ["previous-project-1-summary", "text"],
+      previousProject2Name: ["previous-project-2-name", "text"],
+      previousProject2Meta: ["previous-project-2-meta", "text"],
+      previousProject2Summary: ["previous-project-2-summary", "text"],
+      previousProject3Name: ["previous-project-3-name", "text"],
+      previousProject3Meta: ["previous-project-3-meta", "text"],
+      previousProject3Summary: ["previous-project-3-summary", "text"],
+      sideProjectTitle: ["side-project-title", "text"],
+      sideProject1Name: ["side-project-1-name", "text"],
+      sideProject1Summary: ["side-project-1-summary", "text"],
+      sideProject2Name: ["side-project-2-name", "text"],
+      sideProject2Summary: ["side-project-2-summary", "text"],
+      sideProject3Name: ["side-project-3-name", "text"],
+      sideProject3Summary: ["side-project-3-summary", "text"],
+      backgroundTitle: ["background-title", "text"],
+      backgroundSchool1Name: ["background-school-1-name", "text"],
+      backgroundSchool1Degree: ["background-school-1-degree", "text"],
+      backgroundSchool1Major: ["background-school-1-major", "text"],
+      backgroundSchool1Gpa: ["background-school-1-gpa", "text"],
+      backgroundSchool1CourseLabel: ["background-school-1-course-label", "text"],
+      backgroundSchool1Copy: ["background-school-1-copy", "text"],
+      backgroundSchool2Name: ["background-school-2-name", "text"],
+      backgroundSchool2Degree: ["background-school-2-degree", "text"],
+      backgroundSchool2Major: ["background-school-2-major", "text"],
+      backgroundSchool2Gpa: ["background-school-2-gpa", "text"],
+      backgroundSchool2CourseLabel: ["background-school-2-course-label", "text"],
+      backgroundSchool2Copy: ["background-school-2-copy", "text"],
+      backgroundSchool2AwardLabel: ["background-school-2-award-label", "text"],
+      backgroundSchool2Awards: ["background-school-2-awards", "text"],
+      blogsTitle: ["blogs-title", "text"],
+      blogsCardTitle: ["blogs-card-title", "text"],
+      blogsCardCopy: ["blogs-card-copy", "text"],
+      footerNote: ["footer-note", "text"]
+    };
+
+    let currentLang = "zh";
+
+    function applyTranslations(lang) {
+      const dict = translations[lang];
+      if (!dict) return;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.title = dict.title;
+      document.body.dataset.lang = lang;
+      langToggle.textContent = lang === "zh" ? "EN" : "中文";
+
+      Object.entries(textTargets).forEach(([key, [id, mode]]) => {
+        const node = document.getElementById(id);
+        if (!node || dict[key] == null) return;
+        if (mode === "html") {
+          node.innerHTML = dict[key];
+        } else {
+          node.textContent = dict[key];
+        }
+      });
+    }
+
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      applyTranslations(currentLang);
+    });
+
+    applyTranslations(currentLang);
+  </script>
+</body>
+</html>
