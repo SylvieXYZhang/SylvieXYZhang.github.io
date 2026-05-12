@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>送给妈妈一份真正有用的礼物｜黑客松手记</title>
+  <meta
+    name="description"
+    content="一篇关于 Motherboard 生·无界女性黑客松的博客手记：从数字鸿沟、母亲的真实技术困境，到一个面向中老年女性的 AI 手机助手设想。"
+  />
+  <link rel="icon" type="image/png" href="assets/figures/cover.png" />
+  <link rel="apple-touch-icon" href="assets/figures/cover.png" />
+  <style>
+    :root {
+      --paper: #f8f6f1;
+      --ink: #23211f;
+      --muted: #6d675f;
+      --line: rgba(109, 103, 95, 0.18);
+      --accent: #9a7b3f;
+      --panel: rgba(255, 255, 255, 0.62);
+      --max: 920px;
+      --shadow: 0 12px 32px rgba(53, 42, 22, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "SF Pro SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0) 24%),
+        linear-gradient(180deg, #f9f7f3 0%, #f7f4ee 100%);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body[data-lang="en"] {
+      font-family: "Times New Roman", Georgia, serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    img,
+    video {
+      display: block;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(109, 103, 95, 0.12);
+      box-shadow: var(--shadow);
+      background: #000;
+    }
+
+    .page-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(248, 246, 241, 0.88);
+      border-bottom: 1px solid rgba(109, 103, 95, 0.1);
+    }
+
+    .page-header-inner,
+    main {
+      width: min(var(--max), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .page-header-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .back-link,
+    .lang-toggle,
+    .inline-link {
+      text-decoration-line: underline;
+      text-decoration-color: rgba(154, 123, 63, 0.45);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      background-image: linear-gradient(rgba(154, 123, 63, 0.12), rgba(154, 123, 63, 0.12));
+      background-repeat: no-repeat;
+      background-size: 100% 0.38em;
+      background-position: 0 94%;
+      transition: color 0.2s ease, text-decoration-color 0.2s ease, background-size 0.2s ease;
+    }
+
+    .back-link:hover,
+    .lang-toggle:hover,
+    .inline-link:hover {
+      color: var(--accent);
+      text-decoration-color: rgba(154, 123, 63, 0.72);
+      background-size: 100% 0.62em;
+    }
+
+    .back-link {
+      font-size: 0.92rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .project-name {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .lang-toggle {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    main {
+      padding: 44px 0 84px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 820px;
+    }
+
+    .hero-lead {
+      max-width: 760px;
+      font-size: 1.08rem;
+      line-height: 1.9;
+      color: #2f2b28;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span:not(:last-child)::after {
+      content: "·";
+      margin-left: 14px;
+      color: rgba(109, 103, 95, 0.56);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 240px;
+      gap: 48px;
+      padding-top: 34px;
+    }
+
+    .content {
+      display: grid;
+      gap: 34px;
+      min-width: 0;
+    }
+
+    .section {
+      display: grid;
+      gap: 14px;
+    }
+
+    .section h2 {
+      font-size: 1.18rem;
+      line-height: 1.2;
+      font-weight: 600;
+    }
+
+    .section p {
+      font-size: 0.98rem;
+      line-height: 1.95;
+      color: #302c28;
+    }
+
+    .case-card {
+      display: grid;
+      gap: 16px;
+      padding: 22px;
+      border: 1px solid rgba(109, 103, 95, 0.12);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .case-label {
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    figure {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    figcaption {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .aside {
+      display: grid;
+      align-content: start;
+      gap: 18px;
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .aside-block {
+      display: grid;
+      gap: 10px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .aside-block:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .aside-block h3 {
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .aside-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: #302c28;
+      font-size: 0.92rem;
+      line-height: 1.82;
+    }
+
+    .aside-copy {
+      font-size: 0.92rem;
+      line-height: 1.82;
+      color: #302c28;
+    }
+
+    @media (max-width: 860px) {
+      .page-header-inner,
+      main {
+        width: calc(100% - 28px);
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .aside {
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 8vw, 3rem);
+      }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+  <header class="page-header">
+    <div class="page-header-inner">
+      <div class="header-left">
+        <a class="back-link" href="./index.html#blogs" id="back-link">返回主页</a>
+        <div class="project-name" id="header-project-name">黑客松手记</div>
+      </div>
+      <button class="lang-toggle" id="lang-toggle" type="button">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow" id="hero-kicker">博客</div>
+      <h1 id="hero-title">送给妈妈一份真正有用的礼物：一次母亲节黑客松的产品手记</h1>
+      <p class="hero-lead" id="hero-lead">
+        我参加这场黑客松，不只是想做一个母亲节主题的 Demo。更重要的是，我一直在想一个更长期的问题：当技术越来越深地进入日常生活，为什么很多中老年女性在遇到问题时，还是只能求助身边的人？
+      </p>
+      <div class="hero-meta">
+        <span id="hero-meta-1">Motherboard 生·无界</span>
+        <span id="hero-meta-2">女性黑客松</span>
+        <span id="hero-meta-3">数字包容</span>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="content">
+        <section class="section">
+          <h2 id="motivation-title">我为什么参加这场黑客松</h2>
+          <p id="motivation-copy-1">
+            我是被这场黑客松的主题吸引来的。我一直对弱势群体中的数字鸿沟问题很感兴趣，大学时也做过老年群体数字包容相关的研究。所以当我看到这次活动把视角放在女性，尤其是母亲的真实需求和生活经验上时，我很快就意识到，它和我一直在关心的事情是连在一起的。
+          </p>
+          <p id="motivation-copy-2">
+            母亲节常常和花束、合影、祝福语联系在一起，但我更想借这个机会送妈妈一份真正有用的礼物。比起一句抽象的“谢谢”，我更在意的是，技术能不能在她真的卡住的时候，给她一点及时、可靠、又不会让人有压力的帮助。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="problem-title">我们想解决的，其实不是“妈妈不会用手机”</h2>
+          <p id="problem-copy-1">
+            这个项目最开始的问题其实很直接：怎么教妈妈使用手机和各种 app。但越往下想，我越觉得问题不只是“她们不够懂技术”。在中国的数字化转型里，中老年女性其实一直是一个被忽视的群体。她们并不是边缘用户，相反，她们是很大的消费群体，也是移动支付、社交沟通、线上购物和生活服务平台的重要使用者。
+          </p>
+          <p id="problem-copy-2">
+            但问题在于，面向她们的数字教育和操作支持，并没有跟上 app 和平台快速变化的速度。现实里，很多妈妈在使用手机时遇到问题，往往只能去问离自己最近的家人、朋友或邻居。但这种帮助并不总是及时，也谈不上稳定和可靠。
+          </p>
+          <p id="problem-copy-3">
+            所以我们真正想解决的，不是“怎么把一个不懂技术的人教会”，而是能不能给她们一个更经常可用、也更让人放心的支持工具，在她们需要的时候，愿意解释，也能真的帮上忙。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="solution-title">我们最后做了什么</h2>
+          <p id="solution-copy-1">
+            基于这样的判断，我们把产品设想成一个帮助母亲日常使用手机的 AI assistant。它不是一个一次性的教学工具，而是一个在需要的时候可以随时出现、可以继续追问、能陪着用户把事情做下去的助手。
+          </p>
+          <p id="solution-copy-2">
+            我们设计了两个入口。一个入口面向子女，用来完成初始设置，比如配置语音，让 AI 尽量模仿孩子的说话方式。对很多母亲来说，熟悉的声音不是一个小细节，它会让人对这个工具更放松一点，也更愿意继续用下去。
+          </p>
+          <p id="solution-copy-3">
+            另一个入口放在母亲自己的设备端。当她在某个页面停留太久，或者明显不知道下一步该怎么操作时，AI 可以在用户明确授权的前提下介入，解释当前页面、提示可能的风险，并帮助她继续完成任务。用得越多，它也会越了解用户的习惯，慢慢调整自己的交互方式。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="role-title">我在团队里负责什么</h2>
+          <p id="role-copy-1">
+            在这次黑客松里，我主要负责搭建产品结构、定义产品方向，以及把一个还比较散的想法收束成一个能被讲清楚、也能被团队快速执行的方案。对我来说，这不只是“写 PRD”，而是在很短的时间里回答几个关键问题：我们到底在为谁解决问题，最值得展示的场景是什么，以及这个产品最核心的部分应该是什么。
+          </p>
+          <p id="role-copy-2">
+            另一部分工作是组织和分工。黑客松节奏很快，如果产品、技术和设计没有及时对齐，很容易变成“每个人都很忙，但最后拼不成一个完整的东西”。所以我做的一件很重要的事，就是不断把讨论拉回到用户痛点、核心流程和最终呈现上，确保大家做的事情是在朝同一个方向用力。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="case-title">一个具体场景：购物时误开通信用产品</h2>
+          <div class="case-card">
+            <div class="case-label" id="case-label">Case Study</div>
+            <p id="case-copy-1">
+              我们在页面里放了一个很能说明问题的视频案例：妈妈本来只是想完成一次普通购物，却在复杂的购买流程里不小心开通了信用类产品。对年轻用户来说，这可能只是多看一眼就能避开的步骤；但对很多中老年女性来说，这类界面常常把营销入口、默认勾选和支付流程混在一起，让人很难一下子判断自己到底点了什么、又同意了什么。
+            </p>
+            <figure>
+              <video controls preload="metadata">
+                <source src="assets/videos/motherboard-mom-case.mp4" type="video/mp4" />
+              </video>
+              <figcaption id="case-caption">这个案例展示了用户在购物流程中误触并开通信用产品的情境，这正是我们希望 AI 助手能够识别并及时提醒的高风险时刻。</figcaption>
+            </figure>
+            <p id="case-copy-2">
+              这个场景也让我更具体地意识到，“数字鸿沟”并不是一个很抽象的词。很多时候，它不表现为“不会打开 app”，而是用户明明已经进到了流程里，却很难识别那些被设计得很顺滑、甚至带有一点诱导性的关键节点。
+            </p>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 id="safety-title">为什么我们一开始就很在意安全边界</h2>
+          <p id="safety-copy-1">
+            当一个 AI 产品要读取屏幕、理解页面，甚至在必要时给出操作建议时，安全和隐私就不能留到最后再考虑。所以我们从一开始就尽量把模型设计成本地部署，所有访问权限都必须经过用户明确授权，没有授权就不会读取，也不会介入。
+          </p>
+          <p id="safety-copy-2">
+            这里面的想法其实很简单：如果我们想做的是一个能被母亲真正信任的助手，它就不能以上来就“接管”的方式出现。它得先尊重边界，才有资格谈帮助。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="future-title">如果这个产品继续做下去</h2>
+          <p id="future-copy-1">
+            如果这个产品以后真的继续做下去，我觉得它的适用人群不会只停留在“帮助妈妈用手机”这件事上。它可以扩展到更广泛的人群，比如老人、刚开始接触智能设备的人，甚至任何在复杂数字流程里容易卡住的用户。
+          </p>
+          <p id="future-copy-2">
+            另外一个我觉得很自然的方向，是把这类能力更深地嵌进 iOS 或 Android 系统层，像 Siri 或其他系统级助手那样，更自然地理解页面语境、操作流程和风险节点。那时它可能就不只是一个独立 app，而会更像移动系统里真正有用的一层辅助能力。
+          </p>
+        </section>
+
+        <section class="section">
+          <h2 id="reflection-title">这次黑客松让我学到什么</h2>
+          <p id="reflection-copy-1">
+            第一个收获是，在黑客松这样的场景里，对用户痛点的独特理解，加上一个足够清楚的故事，很多时候比“功能做了多少”更重要。一个项目能不能被记住，往往不取决于它做得有多满，而取决于它有没有真的说中某一群人的处境，以及有没有把这个问题讲明白。
+          </p>
+          <p id="reflection-copy-2">
+            第二个收获是，可靠的队友比我原来想的更重要。Anita 负责技术实现，把很多原本还停留在概念层的想法真正做了出来；小昶和小棠负责 UI/UX，给了我们很多有价值的输入，也让整个产品变得更可爱、更有亲和力。回头看，这个项目能成立，不只是因为方向选对了，也是因为每个人都很稳地完成了自己那一部分。
+          </p>
+          <p id="reflection-copy-3">
+            也是因为这样，这次经历让我再次确认了一件事：数字包容不只是把功能做简单，而是让一个人在卡住的时候，知道自己是可以被接住的。很多时候，不是母亲不会使用技术，而是技术很少真的从她们的生活经验出发去设计。
+          </p>
+        </section>
+
+        <figure>
+          <img src="assets/figures/motherboard-team-216.jpg" alt="Motherboard 黑客松现场团队合照" />
+          <figcaption id="team-caption">黑客松现场的团队合照。对我来说，这张照片不只是一次参赛留念，更像是一段很具体的协作记录：大家围在一张桌子前，尽可能快地把一个想法做成一个能被看见、也能被讲清楚的产品。</figcaption>
+        </figure>
+      </div>
+
+      <aside class="aside">
+        <section class="aside-block">
+          <h3 id="aside-theme-title">主题</h3>
+          <p class="aside-copy" id="aside-theme-copy">技术如何真正进入母亲的日常生活，而不是只在节日里被想起。</p>
+        </section>
+
+        <section class="aside-block">
+          <h3 id="aside-product-title">产品设想</h3>
+          <ul class="aside-list">
+            <li id="aside-product-1">子女端配置入口，降低初次使用门槛。</li>
+            <li id="aside-product-2">母亲端实时辅助，识别卡住和风险场景。</li>
+            <li id="aside-product-3">本地部署与显式授权，保证边界清晰。</li>
+          </ul>
+        </section>
+
+        <section class="aside-block">
+          <h3 id="aside-role-title">我的角色</h3>
+          <p class="aside-copy" id="aside-role-copy">搭建产品结构，定义产品方向，组织团队分工，把产品故事讲清楚。</p>
+        </section>
+
+        <section class="aside-block">
+          <h3 id="aside-future-title">未来方向</h3>
+          <p class="aside-copy" id="aside-future-copy">从“帮助妈妈用手机”扩展到更广泛的人群，并进一步靠近系统级助手能力。</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const langToggle = document.getElementById("lang-toggle");
+
+    const translations = {
+      zh: {
+        title: "送给妈妈一份真正有用的礼物｜黑客松手记",
+        backLink: "返回主页",
+        headerProjectName: "黑客松手记",
+        heroKicker: "博客",
+        heroTitle: "送给妈妈一份真正有用的礼物：一次母亲节黑客松的产品手记",
+        heroLead: "我参加这场黑客松，不只是想做一个母亲节主题的 Demo。更重要的是，我一直在想一个更长期的问题：当技术越来越深地进入日常生活，为什么很多中老年女性在遇到问题时，还是只能求助身边的人？",
+        heroMeta1: "Motherboard 生·无界",
+        heroMeta2: "女性黑客松",
+        heroMeta3: "数字包容",
+        motivationTitle: "我为什么参加这场黑客松",
+        motivationCopy1: "我是被这场黑客松的主题吸引来的。我一直对弱势群体中的数字鸿沟问题很感兴趣，大学时也做过老年群体数字包容相关的研究。所以当我看到这次活动把视角放在女性，尤其是母亲的真实需求和生活经验上时，我很快就意识到，它和我一直在关心的事情是连在一起的。",
+        motivationCopy2: "母亲节常常和花束、合影、祝福语联系在一起，但我更想借这个机会送妈妈一份真正有用的礼物。比起一句抽象的“谢谢”，我更在意的是，技术能不能在她真的卡住的时候，给她一点及时、可靠、又不会让人有压力的帮助。",
+        problemTitle: "我们想解决的，其实不是“妈妈不会用手机”",
+        problemCopy1: "这个项目最开始的问题其实很直接：怎么教妈妈使用手机和各种 app。但越往下想，我越觉得问题不只是“她们不够懂技术”。在中国的数字化转型里，中老年女性其实一直是一个被忽视的群体。她们并不是边缘用户，相反，她们是很大的消费群体，也是移动支付、社交沟通、线上购物和生活服务平台的重要使用者。",
+        problemCopy2: "但问题在于，面向她们的数字教育和操作支持，并没有跟上 app 和平台快速变化的速度。现实里，很多妈妈在使用手机时遇到问题，往往只能去问离自己最近的家人、朋友或邻居。但这种帮助并不总是及时，也谈不上稳定和可靠。",
+        problemCopy3: "所以我们真正想解决的，不是“怎么把一个不懂技术的人教会”，而是能不能给她们一个更经常可用、也更让人放心的支持工具，在她们需要的时候，愿意解释，也能真的帮上忙。",
+        solutionTitle: "我们最后做了什么",
+        solutionCopy1: "基于这样的判断，我们把产品设想成一个帮助母亲日常使用手机的 AI assistant。它不是一个一次性的教学工具，而是一个在需要的时候可以随时出现、可以继续追问、能陪着用户把事情做下去的助手。",
+        solutionCopy2: "我们设计了两个入口。一个入口面向子女，用来完成初始设置，比如配置语音，让 AI 尽量模仿孩子的说话方式。对很多母亲来说，熟悉的声音不是一个小细节，它会让人对这个工具更放松一点，也更愿意继续用下去。",
+        solutionCopy3: "另一个入口放在母亲自己的设备端。当她在某个页面停留太久，或者明显不知道下一步该怎么操作时，AI 可以在用户明确授权的前提下介入，解释当前页面、提示可能的风险，并帮助她继续完成任务。用得越多，它也会越了解用户的习惯，慢慢调整自己的交互方式。",
+        roleTitle: "我在团队里负责什么",
+        roleCopy1: "在这次黑客松里，我主要负责搭建产品结构、定义产品方向，以及把一个还比较散的想法收束成一个能被讲清楚、也能被团队快速执行的方案。对我来说，这不只是“写 PRD”，而是在很短的时间里回答几个关键问题：我们到底在为谁解决问题，最值得展示的场景是什么，以及这个产品最核心的部分应该是什么。",
+        roleCopy2: "另一部分工作是组织和分工。黑客松节奏很快，如果产品、技术和设计没有及时对齐，很容易变成“每个人都很忙，但最后拼不成一个完整的东西”。所以我做的一件很重要的事，就是不断把讨论拉回到用户痛点、核心流程和最终呈现上，确保大家做的事情是在朝同一个方向用力。",
+        teamCaption: "黑客松现场的团队合照。对我来说，这张照片不只是一次参赛留念，更像是一段很具体的协作记录：大家围在一张桌子前，尽可能快地把一个想法做成一个能被看见、也能被讲清楚的产品。",
+        caseTitle: "一个具体场景：购物时误开通信用产品",
+        caseLabel: "Case Study",
+        caseCopy1: "我们在页面里放了一个很能说明问题的视频案例：妈妈本来只是想完成一次普通购物，却在复杂的购买流程里不小心开通了信用类产品。对年轻用户来说，这可能只是多看一眼就能避开的步骤；但对很多中老年女性来说，这类界面常常把营销入口、默认勾选和支付流程混在一起，让人很难一下子判断自己到底点了什么、又同意了什么。",
+        caseCaption: "这个案例展示了用户在购物流程中误触并开通信用产品的情境，这正是我们希望 AI 助手能够识别并及时提醒的高风险时刻。",
+        caseCopy2: "这个场景也让我更具体地意识到，“数字鸿沟”并不是一个很抽象的词。很多时候，它不表现为“不会打开 app”，而是用户明明已经进到了流程里，却很难识别那些被设计得很顺滑、甚至带有一点诱导性的关键节点。",
+        safetyTitle: "为什么我们一开始就很在意安全边界",
+        safetyCopy1: "当一个 AI 产品要读取屏幕、理解页面，甚至在必要时给出操作建议时，安全和隐私就不能留到最后再考虑。所以我们从一开始就尽量把模型设计成本地部署，所有访问权限都必须经过用户明确授权，没有授权就不会读取，也不会介入。",
+        safetyCopy2: "这里面的想法其实很简单：如果我们想做的是一个能被母亲真正信任的助手，它就不能以上来就“接管”的方式出现。它得先尊重边界，才有资格谈帮助。",
+        futureTitle: "如果这个产品继续做下去",
+        futureCopy1: "如果这个产品以后真的继续做下去，我觉得它的适用人群不会只停留在“帮助妈妈用手机”这件事上。它可以扩展到更广泛的人群，比如老人、刚开始接触智能设备的人，甚至任何在复杂数字流程里容易卡住的用户。",
+        futureCopy2: "另外一个我觉得很自然的方向，是把这类能力更深地嵌进 iOS 或 Android 系统层，像 Siri 或其他系统级助手那样，更自然地理解页面语境、操作流程和风险节点。那时它可能就不只是一个独立 app，而会更像移动系统里真正有用的一层辅助能力。",
+        reflectionTitle: "这次黑客松让我学到什么",
+        reflectionCopy1: "第一个收获是，在黑客松这样的场景里，对用户痛点的独特理解，加上一个足够清楚的故事，很多时候比“功能做了多少”更重要。一个项目能不能被记住，往往不取决于它做得有多满，而取决于它有没有真的说中某一群人的处境，以及有没有把这个问题讲明白。",
+        reflectionCopy2: "第二个收获是，可靠的队友比我原来想的更重要。Anita 负责技术实现，把很多原本还停留在概念层的想法真正做了出来；小昶和小棠负责 UI/UX，给了我们很多有价值的输入，也让整个产品变得更可爱、更有亲和力。回头看，这个项目能成立，不只是因为方向选对了，也是因为每个人都很稳地完成了自己那一部分。",
+        reflectionCopy3: "也是因为这样，这次经历让我再次确认了一件事：数字包容不只是把功能做简单，而是让一个人在卡住的时候，知道自己是可以被接住的。很多时候，不是母亲不会使用技术，而是技术很少真的从她们的生活经验出发去设计。",
+        asideThemeTitle: "主题",
+        asideThemeCopy: "技术如何真正进入母亲的日常生活，而不是只在节日里被想起。",
+        asideProductTitle: "产品设想",
+        asideProduct1: "子女端配置入口，降低初次使用门槛。",
+        asideProduct2: "母亲端实时辅助，识别卡住和风险场景。",
+        asideProduct3: "本地部署与显式授权，保证边界清晰。",
+        asideRoleTitle: "我的角色",
+        asideRoleCopy: "搭建产品结构，定义产品方向，组织团队分工，把产品故事讲清楚。",
+        asideFutureTitle: "未来方向",
+        asideFutureCopy: "从“帮助妈妈用手机”扩展到更广泛的人群，并进一步靠近系统级助手能力。"
+      },
+      en: {
+        title: "A Practical Gift for My Mom | Hackathon Notes",
+        backLink: "Back to Home",
+        headerProjectName: "Hackathon Notes",
+        heroKicker: "Blog",
+        heroTitle: "A Practical Gift for My Mom: Notes from a Mother's Day Hackathon",
+        heroLead: "I joined this hackathon not because I wanted to make a holiday-themed demo, but because I wanted to revisit a longer-term question through Mother's Day: as technology keeps entering daily life, why are middle-aged and older women still so often left to ask nearby family members for help when they get stuck?",
+        heroMeta1: "Motherboard",
+        heroMeta2: "Women's Hackathon",
+        heroMeta3: "Digital Inclusion",
+        motivationTitle: "Why I joined this hackathon",
+        motivationCopy1: "I was drawn in by the theme itself. I have long been interested in the digital gap faced by disadvantaged groups, and in college I did research related to digital inclusion among elderly users. So when I saw this hackathon center women, especially mothers, and their lived experiences, it immediately connected with something I had been thinking about for years.",
+        motivationCopy2: "Mother's Day is often reduced to flowers, photos, and kind words. I wanted to use the occasion to make something actually useful for my mom. More than symbolic appreciation, I care about whether technology can offer calm, reliable help at the exact moment she gets stuck.",
+        problemTitle: "The real problem was not that 'moms can't use smartphones'",
+        problemCopy1: "At first, our problem statement sounded simple: how do we teach moms to use smartphones and apps? But the more we worked on it, the more it felt incomplete. Middle-aged and older women are not just individually 'less tech-savvy.' In China's digital transition, they have been structurally underserved. They are not a marginal user group. They are one of the largest consumer groups, and major users of mobile payment, social communication, e-commerce, and daily-service platforms.",
+        problemCopy2: "The gap is that digital education and operational support for them have not kept pace with the speed of app-based commerce. In practice, many mothers can only turn to children, relatives, or friends when something goes wrong on a phone. That help is often temporary, inconsistent, and unavailable exactly when needed.",
+        problemCopy3: "So the question was not how to 'teach a non-technical user,' but whether we could create a support layer that is always there, willing to explain, and designed around how these users actually move through a phone.",
+        solutionTitle: "What we built",
+        solutionCopy1: "Based on that, we imagined the product as an AI assistant for everyday phone use. Not a one-off tutorial, but a high-frequency, always-available companion interface that can explain a screen, reduce hesitation, and suggest the next step when a user gets stuck.",
+        solutionCopy2: "We designed two portals. One is for daughters or sons to help with setup, including configuring a voice style that feels closer to the child's tone. For many mothers, that familiarity is not a cosmetic detail. It lowers the emotional barrier that often comes with new interfaces.",
+        solutionCopy3: "The other portal lives on the mother's own device. If she stays too long on a page or seems blocked, the AI can step in with explicit permission, explain the current screen, flag potential risks, and help her continue. Over time, it also adapts to the user's habits and interaction rhythm.",
+        roleTitle: "What I was responsible for",
+        roleCopy1: "In this hackathon, I mainly worked on product structure, product definition, and turning a still-loose idea into something the team could understand, explain, and execute quickly. For me, this was not just about writing a lightweight PRD. It was about answering a few urgent questions in a short amount of time: who exactly are we solving for, what scenario best represents the problem, and which features are enough to support a credible product story.",
+        roleCopy2: "I also organized and delegated tasks. In a hackathon, product, engineering, and design can drift apart very quickly if they are not aligned in time. One of my jobs was to keep pulling the conversation back to the user pain point, the core flow, and the final narrative, so that each person's work reinforced the same product judgment.",
+        teamCaption: "A team photo from the hackathon. To me, it feels less like a souvenir and more like a record of a very concrete collaboration: a group of people around one table trying to turn an idea into a product that could be seen, explained, and believed in.",
+        caseTitle: "A concrete case: accidentally signing up for a credit product while shopping",
+        caseLabel: "Case Study",
+        caseCopy1: "We added a video case to make the problem tangible. In the clip, the mom is simply trying to complete a purchase, but ends up accidentally signing up for a credit product inside a confusing purchase flow. For younger users, this might be a small detail that is easy to catch. For many older women, interfaces like this combine marketing prompts, default selections, and payment steps in ways that make it hard to tell what they are actually agreeing to.",
+        caseCaption: "The video shows a shopping flow in which the user accidentally activates a credit product, exactly the kind of high-risk moment we hoped the assistant could detect and interrupt.",
+        caseCopy2: "This case also made the digital gap feel less abstract. It is not always about being unable to open an app. More often, it is about being able to enter the flow but not being able to recognize the critical points where friction, persuasion, and risk have been designed to feel seamless.",
+        safetyTitle: "Why safety boundaries mattered from the start",
+        safetyCopy1: "Once an AI product reads screens, understands pages, and gives action guidance, privacy and safety cannot be an afterthought. From the beginning, we designed the model to stay as local as possible, with every access request gated by explicit user permission.",
+        safetyCopy2: "The reasoning was straightforward. If we wanted this to become an assistant that mothers could genuinely trust, it could not arrive as a system that assumes control by default. It had to prove it respected boundaries before it offered help.",
+        futureTitle: "If this product kept growing",
+        futureCopy1: "If this product were developed further, I do not think it would stay limited to helping mothers use smartphones. It could expand to a much wider range of digitally underserved groups: elderly users, people new to smart devices, or really anyone who gets stuck inside complex digital flows. Its deeper value might not be as a tutorial tool, but as a more general layer of interface interpretation.",
+        futureCopy2: "An even more ambitious direction would be to blend this capability into iOS or Android at the system level, closer to Siri or other built-in assistants. At that point, it would not just be an app sitting on top of the phone. It could become a genuinely useful support layer inside the next generation of mobile operating systems.",
+        reflectionTitle: "What I learned from this hackathon",
+        reflectionCopy1: "My first takeaway was that in a hackathon setting, a distinctive understanding of user pain points and a clear, persuasive story matter more than the sheer amount of implementation. What makes a project memorable is often not how much it built, but whether it truly captured a group's situation and explained it well.",
+        reflectionCopy2: "My second takeaway was that reliable teammates matter even more than you think. Anita led the technical side and brought many ideas into real form. Xiaochang and Xiaotang handled UI and UX, gave us valuable input, and made the product feel much more approachable and lovable. Looking back, the project worked not only because the direction was right, but because each person held their part with real steadiness.",
+        reflectionCopy3: "That is also why I see this experience as a renewed answer to the question of who we design for. Digital inclusion is not only about making interfaces simpler. It is about making sure that when someone gets stuck, they feel gently supported rather than left behind. The issue is often not that mothers cannot use technology. It is that technology has rarely been designed from their lived experiences outward.",
+        asideThemeTitle: "Theme",
+        asideThemeCopy: "How technology can enter a mother's daily life in a real way, instead of appearing only in holiday narratives.",
+        asideProductTitle: "Product Concept",
+        asideProduct1: "A child-side setup portal to lower the first-use barrier.",
+        asideProduct2: "A mom-side assistant that detects friction and risky moments.",
+        asideProduct3: "Local hosting and explicit permission as trust boundaries.",
+        asideRoleTitle: "My Role",
+        asideRoleCopy: "Product structure, product definition, team coordination, and shaping the core narrative.",
+        asideFutureTitle: "Future",
+        asideFutureCopy: "Expand beyond moms to broader underserved users and move closer to system-level assistant capability."
+      }
+    };
+
+    const textTargets = {
+      backLink: ["back-link", "text"],
+      headerProjectName: ["header-project-name", "text"],
+      heroKicker: ["hero-kicker", "text"],
+      heroTitle: ["hero-title", "text"],
+      heroLead: ["hero-lead", "text"],
+      heroMeta1: ["hero-meta-1", "text"],
+      heroMeta2: ["hero-meta-2", "text"],
+      heroMeta3: ["hero-meta-3", "text"],
+      motivationTitle: ["motivation-title", "text"],
+      motivationCopy1: ["motivation-copy-1", "text"],
+      motivationCopy2: ["motivation-copy-2", "text"],
+      problemTitle: ["problem-title", "text"],
+      problemCopy1: ["problem-copy-1", "text"],
+      problemCopy2: ["problem-copy-2", "text"],
+      problemCopy3: ["problem-copy-3", "text"],
+      solutionTitle: ["solution-title", "text"],
+      solutionCopy1: ["solution-copy-1", "text"],
+      solutionCopy2: ["solution-copy-2", "text"],
+      solutionCopy3: ["solution-copy-3", "text"],
+      roleTitle: ["role-title", "text"],
+      roleCopy1: ["role-copy-1", "text"],
+      roleCopy2: ["role-copy-2", "text"],
+      teamCaption: ["team-caption", "text"],
+      caseTitle: ["case-title", "text"],
+      caseLabel: ["case-label", "text"],
+      caseCopy1: ["case-copy-1", "text"],
+      caseCaption: ["case-caption", "text"],
+      caseCopy2: ["case-copy-2", "text"],
+      safetyTitle: ["safety-title", "text"],
+      safetyCopy1: ["safety-copy-1", "text"],
+      safetyCopy2: ["safety-copy-2", "text"],
+      futureTitle: ["future-title", "text"],
+      futureCopy1: ["future-copy-1", "text"],
+      futureCopy2: ["future-copy-2", "text"],
+      reflectionTitle: ["reflection-title", "text"],
+      reflectionCopy1: ["reflection-copy-1", "text"],
+      reflectionCopy2: ["reflection-copy-2", "text"],
+      reflectionCopy3: ["reflection-copy-3", "text"],
+      asideThemeTitle: ["aside-theme-title", "text"],
+      asideThemeCopy: ["aside-theme-copy", "text"],
+      asideProductTitle: ["aside-product-title", "text"],
+      asideProduct1: ["aside-product-1", "text"],
+      asideProduct2: ["aside-product-2", "text"],
+      asideProduct3: ["aside-product-3", "text"],
+      asideRoleTitle: ["aside-role-title", "text"],
+      asideRoleCopy: ["aside-role-copy", "text"],
+      asideFutureTitle: ["aside-future-title", "text"],
+      asideFutureCopy: ["aside-future-copy", "text"]
+    };
+
+    let currentLang = "zh";
+
+    function applyTranslations(lang) {
+      const dict = translations[lang];
+      if (!dict) return;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.body.dataset.lang = lang;
+      document.title = dict.title;
+      langToggle.textContent = lang === "zh" ? "EN" : "中文";
+
+      Object.entries(textTargets).forEach(([key, [id, mode]]) => {
+        const node = document.getElementById(id);
+        if (!node || dict[key] == null) return;
+        if (mode === "html") {
+          node.innerHTML = dict[key];
+        } else {
+          node.textContent = dict[key];
+        }
+      });
+    }
+
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      applyTranslations(currentLang);
+    });
+
+    applyTranslations(currentLang);
+  </script>
+</body>
+</html>
